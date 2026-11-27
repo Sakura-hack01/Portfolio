@@ -19,13 +19,11 @@ export const PROFILE = {
   subheadline:
     'Bridging scientific machine learning—from Graph Neural ODEs and Optimal Transport Flow Matching to multi-spectral autonomous perception—with production lakehouse architectures and deterministic edge runtimes.',
   email: 'saketdixit06@gmail.com',
-  phone: '+91 8601044086',
   orcid: '0009-0004-7496-2410',
   orcidUrl: 'https://orcid.org/0009-0004-7496-2410',
   githubUrl: 'https://github.com/Sakura-hack01',
   scholarUrl: 'https://scholar.google.com/scholar?q=Saket+Dixit',
-  linkedinUrl: 'https://www.linkedin.com/in/saket-dixit',
-  availability: 'Available for Research & Systems Engineering Roles • Phagwara / Remote',
+  linkedinUrl: 'https://www.linkedin.com/in/saket-dixit03/',
 };
 
 export const NAV_ITEMS: NavItem[] = [
