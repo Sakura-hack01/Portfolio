@@ -11,9 +11,8 @@ export interface NavItem {
 }
 
 export const PROFILE = {
-  monogram: 'SD // RESEARCH & SYSTEMS',
   name: 'Saket Dixit',
-  statusPill: "B.TECH CSE '27 • LOVELY PROFESSIONAL UNIVERSITY • RESEARCH & SYSTEMS ENGINEERING",
+  statusPill: "B.TECH CSE '27@LPU,
   headline:
     'Engineering continuous-time AI, sub-millisecond C++23 inference kernels, and scalable data systems.',
   subheadline:
