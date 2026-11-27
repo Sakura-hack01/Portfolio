@@ -5,14 +5,15 @@ interface ConnectomeCanvasProps {
 }
 
 interface CorticalNode {
-  baseX: number;
-  baseY: number;
+  anchorX: number;
+  anchorY: number;
   x: number;
   y: number;
+  vx: number;
+  vy: number;
   phase: number;
   freq: number;
-  ampX: number;
-  ampY: number;
+  orbitR: number;
   radius: number;
   subnetwork: 0 | 1 | 2 | 3;
 }
@@ -23,10 +24,21 @@ interface CorticalEdge {
   weight: number;
   pulseOffset: number;
   pulseSpeed: number;
+  curveSign: number;
 }
 
-const SUBNETWORK_COLORS_DARK = ['#38BDF8', '#818CF8', '#2DD4BF', '#0EA5E9'] as const;
-const SUBNETWORK_COLORS_LIGHT = ['#0284C7', '#4F46E5', '#0D9488', '#0EA5E9'] as const;
+interface AmbientParticle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  alpha: number;
+  colorIndex: 0 | 1 | 2 | 3;
+}
+
+const PALETTE_DARK = ['#38BDF8', '#818CF8', '#2DD4BF', '#0EA5E9'] as const;
+const PALETTE_LIGHT = ['#0284C7', '#4F46E5', '#0D9488', '#0EA5E9'] as const;
 
 export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -46,67 +58,84 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
     let height = 0;
 
     const pointer = {
-      targetX: 0.65,
-      targetY: 0.45,
-      x: 0.65,
-      y: 0.45,
+      targetX: 0.75,
+      targetY: 0.38,
+      x: 0.75,
+      y: 0.38,
       active: false,
     };
 
     const nodes: CorticalNode[] = [];
     const edges: CorticalEdge[] = [];
+    const particles: AmbientParticle[] = [];
 
     const clusterCenters = [
-      { cx: 0.72, cy: 0.28 },
-      { cx: 0.84, cy: 0.52 },
-      { cx: 0.62, cy: 0.68 },
-      { cx: 0.32, cy: 0.34 },
+      { cx: 0.74, cy: 0.25 },
+      { cx: 0.87, cy: 0.52 },
+      { cx: 0.66, cy: 0.72 },
+      { cx: 0.54, cy: 0.34 },
     ];
 
-    const buildConnectome = () => {
+    const buildField = () => {
       nodes.length = 0;
       edges.length = 0;
-      const totalNodes = width < 768 ? 34 : 56;
+      particles.length = 0;
 
+      const totalNodes = width < 768 ? 32 : 58;
       for (let i = 0; i < totalNodes; i++) {
         const subnetwork = (i % 4) as 0 | 1 | 2 | 3;
         const center = clusterCenters[subnetwork];
-        const angle = (i * 2.39996) % (Math.PI * 2);
-        const spread = 0.06 + ((i * 17) % 100) / 560;
-        const baseX = Math.min(0.96, Math.max(0.06, center.cx + Math.cos(angle) * spread * 1.4));
-        const baseY = Math.min(0.92, Math.max(0.08, center.cy + Math.sin(angle) * spread));
+        const goldenAngle = i * 2.3999632;
+        const radial = 0.045 + ((i * 23) % 100) / 520;
+        const ax = Math.min(0.96, Math.max(0.18, center.cx + Math.cos(goldenAngle) * radial * 1.25));
+        const ay = Math.min(0.92, Math.max(0.08, center.cy + Math.sin(goldenAngle) * radial));
 
         nodes.push({
-          baseX,
-          baseY,
-          x: baseX * width,
-          y: baseY * height,
-          phase: (i * 0.47) % (Math.PI * 2),
-          freq: 0.32 + (i % 5) * 0.09,
-          ampX: 8 + (i % 7) * 2.2,
-          ampY: 7 + ((i + 3) % 6) * 2.4,
-          radius: subnetwork === 0 ? 2.4 : 1.9 + (i % 3) * 0.4,
+          anchorX: ax * width,
+          anchorY: ay * height,
+          x: ax * width,
+          y: ay * height,
+          vx: 0,
+          vy: 0,
+          phase: (i * 0.53) % (Math.PI * 2),
+          freq: 0.38 + (i % 6) * 0.08,
+          orbitR: 8 + (i % 7) * 3.1,
+          radius: i % 7 === 0 ? 3.2 : 1.9 + (i % 3) * 0.45,
           subnetwork,
         });
       }
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].baseX - nodes[j].baseX;
-          const dy = nodes[i].baseY - nodes[j].baseY;
+          const dx = (nodes[i].anchorX - nodes[j].anchorX) / Math.max(width, 1);
+          const dy = (nodes[i].anchorY - nodes[j].anchorY) / Math.max(height, 1);
           const dist = Math.hypot(dx, dy);
           const sameCluster = nodes[i].subnetwork === nodes[j].subnetwork;
 
-          if ((sameCluster && dist < 0.23) || (!sameCluster && dist < 0.16 && (i + j) % 3 === 0)) {
+          if ((sameCluster && dist < 0.22) || (!sameCluster && dist < 0.16 && (i + j) % 3 === 0)) {
             edges.push({
               from: i,
               to: j,
-              weight: Math.max(0.25, 1 - dist / 0.25),
-              pulseOffset: ((i * 7 + j * 13) % 100) / 100,
-              pulseSpeed: 0.08 + ((i + j) % 4) * 0.025,
+              weight: Math.max(0.22, 1 - dist / 0.23),
+              pulseOffset: ((i * 11 + j * 17) % 100) / 100,
+              pulseSpeed: 0.09 + ((i + j) % 5) * 0.022,
+              curveSign: (i + j) % 2 === 0 ? 1 : -1,
             });
           }
         }
+      }
+
+      const dustCount = width < 768 ? 36 : 72;
+      for (let i = 0; i < dustCount; i++) {
+        particles.push({
+          x: ((i * 97) % 1000) / 1000 * width,
+          y: ((i * 211) % 1000) / 1000 * height,
+          vx: (((i % 7) - 3) * 0.08) || 0.06,
+          vy: ((((i + 2) % 7) - 3) * 0.06) || -0.05,
+          size: 0.9 + (i % 3) * 0.55,
+          alpha: 0.14 + (i % 4) * 0.08,
+          colorIndex: (i % 4) as 0 | 1 | 2 | 3,
+        });
       }
     };
 
@@ -121,7 +150,7 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildConnectome();
+      buildField();
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -140,7 +169,7 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
       },
-      { threshold: 0.05 }
+      { threshold: 0.02 }
     );
     observer.observe(canvas);
 
@@ -156,38 +185,74 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
       if (!isVisible) return;
 
       const t = reducedMotion ? 0 : (now - startTime) * 0.001;
-      pointer.x += (pointer.targetX - pointer.x) * 0.045;
-      pointer.y += (pointer.targetY - pointer.y) * 0.045;
+      pointer.x += (pointer.targetX - pointer.x) * 0.06;
+      pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
       ctx.clearRect(0, 0, width, height);
 
       const isDark = themeRef.current === 'dark';
-      const palette = isDark ? SUBNETWORK_COLORS_DARK : SUBNETWORK_COLORS_LIGHT;
-      const baseEdgeAlpha = isDark ? 0.14 : 0.11;
-      const pointerPxX = pointer.x * width;
-      const pointerPxY = pointer.y * height;
+      const palette = isDark ? PALETTE_DARK : PALETTE_LIGHT;
+      const pxCursor = pointer.x * width;
+      const pyCursor = pointer.y * height;
 
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        const odeX = Math.sin(t * n.freq + n.phase) * n.ampX + Math.cos(t * 0.21 + n.phase * 1.3) * 4;
-        const odeY = Math.cos(t * n.freq * 0.85 + n.phase) * n.ampY + Math.sin(t * 0.18 + n.phase) * 4;
+      for (let i = 0; i < particles.length; i++) {
+        const pt = particles[i];
+        if (!reducedMotion) {
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          if (pt.x < 0) pt.x = width;
+          if (pt.x > width) pt.x = 0;
+          if (pt.y < 0) pt.y = height;
+          if (pt.y > height) pt.y = 0;
 
-        let px = n.baseX * width + odeX;
-        let py = n.baseY * height + odeY;
-
-        if (pointer.active) {
-          const dx = px - pointerPxX;
-          const dy = py - pointerPxY;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 240 && dist > 1) {
-            const force = ((240 - dist) / 240) * 18;
-            px += (dx / dist) * force * 0.65 - (dy / dist) * force * 0.35;
-            py += (dy / dist) * force * 0.65 + (dx / dist) * force * 0.35;
+          if (pointer.active) {
+            const dx = pt.x - pxCursor;
+            const dy = pt.y - pyCursor;
+            const d = Math.hypot(dx, dy);
+            if (d < 190 && d > 1) {
+              const push = ((190 - d) / 190) * 1.4;
+              pt.x += (dx / d) * push;
+              pt.y += (dy / d) * push;
+            }
           }
         }
 
-        n.x = px;
-        n.y = py;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fillStyle = palette[pt.colorIndex];
+        ctx.globalAlpha = isDark ? pt.alpha : pt.alpha * 0.72;
+        ctx.fill();
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const targetX =
+          n.anchorX +
+          Math.cos(t * n.freq + n.phase) * n.orbitR +
+          Math.sin(t * 0.28 + n.phase * 1.4) * 6;
+        const targetY =
+          n.anchorY +
+          Math.sin(t * n.freq * 0.9 + n.phase) * n.orbitR +
+          Math.cos(t * 0.24 + n.phase) * 5;
+
+        let fx = (targetX - n.x) * 0.08;
+        let fy = (targetY - n.y) * 0.08;
+
+        if (pointer.active) {
+          const dx = n.x - pxCursor;
+          const dy = n.y - pyCursor;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 240 && dist > 1) {
+            const strength = ((240 - dist) / 240) * 4.2;
+            fx += (dx / dist) * strength - (dy / dist) * strength * 0.35;
+            fy += (dy / dist) * strength + (dx / dist) * strength * 0.35;
+          }
+        }
+
+        n.vx = (n.vx + fx) * 0.78;
+        n.vy = (n.vy + fy) * 0.78;
+        n.x += n.vx;
+        n.y += n.vy;
       }
 
       for (let i = 0; i < edges.length; i++) {
@@ -197,10 +262,10 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
 
         const mx = (a.x + b.x) * 0.5;
         const my = (a.y + b.y) * 0.5;
-        const curvature = ((edge.from % 2 === 0 ? 1 : -1) * 14) * edge.weight;
         const nx = -(b.y - a.y);
         const ny = b.x - a.x;
         const len = Math.hypot(nx, ny) || 1;
+        const curvature = edge.curveSign * 18 * edge.weight;
         const cx = mx + (nx / len) * curvature;
         const cy = my + (ny / len) * curvature;
 
@@ -208,20 +273,20 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
         ctx.moveTo(a.x, a.y);
         ctx.quadraticCurveTo(cx, cy, b.x, b.y);
         ctx.strokeStyle = palette[a.subnetwork];
-        ctx.globalAlpha = baseEdgeAlpha * edge.weight;
-        ctx.lineWidth = 0.85;
+        ctx.globalAlpha = (isDark ? 0.22 : 0.16) * edge.weight;
+        ctx.lineWidth = 1.05;
         ctx.stroke();
 
-        if (!reducedMotion && i % 2 === 0) {
+        if (!reducedMotion) {
           const u = (edge.pulseOffset + t * edge.pulseSpeed) % 1;
           const inv = 1 - u;
           const px = inv * inv * a.x + 2 * inv * u * cx + u * u * b.x;
           const py = inv * inv * a.y + 2 * inv * u * cy + u * u * b.y;
 
           ctx.beginPath();
-          ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
           ctx.fillStyle = palette[b.subnetwork];
-          ctx.globalAlpha = isDark ? 0.52 * edge.weight : 0.38 * edge.weight;
+          ctx.globalAlpha = (isDark ? 0.72 : 0.48) * edge.weight;
           ctx.fill();
         }
       }
@@ -231,15 +296,15 @@ export function ConnectomeCanvas({ theme }: ConnectomeCanvasProps) {
         const color = palette[n.subnetwork];
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius * 2.8, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.radius * 3.8, 0, Math.PI * 2);
         ctx.fillStyle = color;
-        ctx.globalAlpha = isDark ? 0.08 : 0.06;
+        ctx.globalAlpha = isDark ? 0.11 : 0.08;
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         ctx.fillStyle = color;
-        ctx.globalAlpha = isDark ? 0.62 : 0.45;
+        ctx.globalAlpha = isDark ? 0.84 : 0.62;
         ctx.fill();
       }
 

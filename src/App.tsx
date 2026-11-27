@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { EngagementTimelineSection } from './components/EngagementTimelineSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -24,6 +25,13 @@ export function App() {
     tab: 'architecture' | 'lab' | 'metrics';
   } | null>(null);
   const [preprintOpen, setPreprintOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 24,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -70,6 +78,12 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-body)] transition-colors duration-300">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#2DD4BF]"
+      />
+
       <Navbar theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
 
       <main>

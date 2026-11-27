@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { HERO_TELEMETRY, PROFILE } from '../data/profile';
 import { ConnectomeCanvas } from './ConnectomeCanvas';
 
@@ -8,23 +8,30 @@ interface HeroSectionProps {
   onOpenPreprint: () => void;
 }
 
+const EASE_CINEMATIC = [0.16, 1, 0.3, 1] as const;
+
 export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--border-hairline)] pt-28 pb-16 sm:pt-36 sm:pb-24"
+      className="relative flex min-h-[90vh] flex-col justify-center overflow-hidden border-b border-[var(--border-hairline)] pt-32 pb-16 sm:pt-40 sm:pb-24"
     >
-      <div className="subtle-grid-bg pointer-events-none absolute inset-0 opacity-60" />
+      <div className="subtle-grid-bg pointer-events-none absolute inset-0 opacity-50" />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 h-[480px] w-[480px] rounded-full blur-[120px]"
+        className="pointer-events-none absolute -top-28 left-[15%] h-[540px] w-[540px] rounded-full blur-[150px]"
         style={{ background: 'var(--accent-indigo)', opacity: 0.12 }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 right-[8%] h-[420px] w-[420px] rounded-full blur-[120px]"
+        className="pointer-events-none absolute top-[18%] right-[6%] h-[480px] w-[480px] rounded-full blur-[150px]"
         style={{ background: 'var(--accent-cyan)', opacity: 0.12 }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-[42%] h-[340px] w-[460px] rounded-full blur-[150px]"
+        style={{ background: 'var(--accent-cerulean)', opacity: 0.08 }}
       />
 
       <ConnectomeCanvas theme={theme} />
@@ -35,109 +42,116 @@ export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
         style={{
           background:
             theme === 'dark'
-              ? 'radial-gradient(circle at 22% 45%, rgba(6, 9, 15, 0.82) 0%, rgba(6, 9, 15, 0.35) 55%, rgba(6, 9, 15, 0.72) 100%)'
-              : 'radial-gradient(circle at 22% 45%, rgba(248, 250, 252, 0.88) 0%, rgba(248, 250, 252, 0.42) 55%, rgba(248, 250, 252, 0.78) 100%)',
+              ? 'linear-gradient(90deg, rgba(6, 9, 15, 0.90) 0%, rgba(6, 9, 15, 0.62) 48%, rgba(6, 9, 15, 0.18) 100%)'
+              : 'linear-gradient(90deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.72) 48%, rgba(248, 250, 252, 0.18) 100%)',
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1100px] px-4 sm:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-[1100px] px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-          className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 backdrop-blur-md"
+          transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+          className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 backdrop-blur-xl"
         >
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
           </span>
-          <span className="font-mono-telemetry truncate text-[11px] text-[var(--text-heading)]">
+          <span className="font-mono-telemetry truncate text-[10px] tracking-[0.11em] text-[var(--text-body)]">
             {PROFILE.statusPill}
           </span>
         </motion.div>
 
-        <div className="mt-7 max-w-4xl">
+        <div className="mt-8 max-w-[820px]">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.04 }}
-            className="font-mono-telemetry mb-3 text-[var(--accent-cerulean)]"
+            transition={{ duration: 0.7, delay: 0.06, ease: EASE_CINEMATIC }}
+            className="font-mono-telemetry mb-4 text-[11px] text-[var(--accent-cerulean)]"
           >
-            {PROFILE.name} • Scientific Machine Learning &amp; Deterministic Edge Systems
+            {PROFILE.name} — Scientific Machine Learning &amp; Deterministic Systems
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.08 }}
-            className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[var(--text-heading)] sm:text-5xl lg:text-[3.35rem]"
+            transition={{ duration: 0.85, delay: 0.12, ease: EASE_CINEMATIC }}
+            className="font-display text-[2.35rem] font-normal leading-[1.06] tracking-[-0.035em] text-[var(--text-heading)] sm:text-[3.35rem] lg:text-[4.15rem]"
           >
-            {PROFILE.headline}
+            <span className="hero-headline-gradient">Engineering </span>
+            <span className="font-editorial italic font-normal text-[var(--accent-cerulean)]">
+              continuous-time AI
+            </span>
+            <span className="hero-headline-gradient">
+              , sub-millisecond C++23 inference kernels, and scalable data systems.
+            </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.14 }}
-            className="mt-5 max-w-3xl text-base leading-[1.68] text-[var(--text-body)] sm:text-lg"
+            transition={{ duration: 0.85, delay: 0.2, ease: EASE_CINEMATIC }}
+            className="mt-6 max-w-2xl text-[15px] leading-[1.75] text-[var(--text-body)] sm:text-[17px]"
           >
             {PROFILE.subheadline}
           </motion.p>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.2 }}
-          className="mt-8 flex flex-wrap items-center gap-3.5"
+          transition={{ duration: 0.75, delay: 0.28, ease: EASE_CINEMATIC }}
+          className="mt-9 flex flex-wrap items-center gap-3.5"
         >
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0EA5E9] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(14,165,233,0.65)] transition-all hover:bg-[#38BDF8] hover:shadow-[0_16px_36px_-10px_rgba(56,189,248,0.75)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--text-heading)] px-6 py-3 text-xs font-medium tracking-wide text-[var(--bg-canvas)] transition-all duration-300 hover:scale-[1.02] hover:bg-[var(--accent-cerulean)] hover:text-[#06090F]"
           >
-            <span>Explore Flagship Systems</span>
-            <ArrowDownRight className="h-4 w-4" />
+            <span>Explore Systems &amp; Research</span>
+            <ArrowDownRight className="h-3.5 w-3.5" />
           </a>
 
           <button
             type="button"
             onClick={onOpenPreprint}
-            className="glass-surface inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[var(--text-heading)] transition-all hover:border-[var(--accent-cerulean)] hover:text-[var(--accent-cerulean)]"
+            className="glass-surface inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-medium tracking-wide text-[var(--text-heading)] transition-all duration-300 hover:border-[var(--accent-cerulean)] hover:text-[var(--accent-cerulean)]"
           >
-            <Sparkles className="h-4 w-4 text-[var(--accent-cerulean)]" />
             <span>Read AEGIS Preprint</span>
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
 
-          <span className="font-mono-telemetry ml-auto hidden items-center gap-2 text-[11px] text-[var(--text-muted)] md:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cerulean)]" />
-            Interactive Cortical ODE Field • 60 FPS
+          <span className="font-mono-telemetry ml-auto hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-[10px] text-[var(--text-muted)] backdrop-blur-md md:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" />
+            68-ROI Cortical ODE Field • 60 FPS
           </span>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.26 }}
-          className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          transition={{ duration: 0.85, delay: 0.36, ease: EASE_CINEMATIC }}
+          className="glass-surface mt-14 grid grid-cols-1 divide-y divide-[var(--border-hairline)] rounded-[20px] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
         >
-          {HERO_TELEMETRY.map((stat) => (
+          {HERO_TELEMETRY.map((stat, idx) => (
             <div
               key={stat.label}
-              className="glass-surface rounded-2xl p-4 transition-colors duration-300 hover:border-[var(--border-strong)]"
+              className={`p-5 sm:p-6 ${
+                idx >= 2 ? 'sm:border-t sm:border-[var(--border-hairline)] lg:border-t-0' : ''
+              } ${idx % 2 === 1 ? 'sm:border-l sm:border-[var(--border-hairline)] lg:border-l-0' : ''}`}
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono-code text-2xl font-semibold tracking-tight text-[var(--text-heading)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono-code text-2xl font-medium tracking-[-0.03em] text-[var(--text-heading)] sm:text-[1.7rem]">
                   {stat.value}
                 </span>
-                <span className="font-mono-telemetry rounded-full bg-[rgba(16,185,129,0.12)] px-2 py-0.5 text-[10px] text-[#10B981]">
-                  VERIFIED
-                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
               </div>
-              <p className="font-mono-telemetry mt-2 text-[11px] text-[var(--accent-cerulean)]">
+              <p className="font-mono-telemetry mt-2.5 text-[10px] text-[var(--accent-cerulean)]">
                 {stat.label}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{stat.detail}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                {stat.detail}
+              </p>
             </div>
           ))}
         </motion.div>
