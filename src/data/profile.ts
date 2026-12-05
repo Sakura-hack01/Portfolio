@@ -12,7 +12,7 @@ export interface NavItem {
 
 export const PROFILE = {
   name: 'Saket Dixit',
-  statusPill: "B.TECH CSE '27@LPU,
+  statusPill: "B.TECH CSE '27@LPU",
   headline:
     'Engineering continuous-time AI, sub-millisecond C++23 inference kernels, and scalable data systems.',
   subheadline:

@@ -35,7 +35,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
             <span className="h-2 w-2 rounded-full bg-[var(--accent-cerulean)] shadow-[0_0_12px_var(--accent-cerulean)]" />
           </span>
           <span className="whitespace-nowrap text-[11px] font-medium tracking-[0.11em]">
-            {PROFILE.monogram}
+            {PROFILE.name}
           </span>
         </a>
 

@@ -7,22 +7,21 @@ import {
   GraduationCap,
   Linkedin,
   Mail,
-  Phone,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 export function Footer() {
-  const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopy = async (value: string, key: 'email' | 'phone') => {
+  const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
       window.setTimeout(() => {
-        setCopiedKey((current) => (current === key ? null : current));
+        setCopiedEmail(false);
       }, 2000);
     } catch {
-      setCopiedKey(null);
+      setCopiedEmail(false);
     }
   };
 
@@ -32,17 +31,7 @@ export function Footer() {
         <div className="glass-surface rounded-[24px] p-7 sm:p-10">
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(16,185,129,0.28)] bg-[rgba(16,185,129,0.08)] px-3.5 py-1">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
-                </span>
-                <span className="font-mono-telemetry text-[10px] text-[#10B981]">
-                  {PROFILE.availability}
-                </span>
-              </div>
-
-              <h2 className="font-display mt-5 text-2xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-3xl">
+              <h2 className="font-display text-2xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-3xl">
                 Connect for{' '}
                 <span className="font-editorial italic text-[var(--accent-cerulean)]">
                   Research Collaboration
@@ -57,26 +46,12 @@ export function Footer() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => handleCopy(PROFILE.email, 'email')}
+                  onClick={handleCopyEmail}
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-4 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--accent-cerulean)]"
                 >
                   <Mail className="h-3.5 w-3.5 text-[var(--accent-cerulean)]" />
                   <span className="font-mono-code">{PROFILE.email}</span>
-                  {copiedKey === 'email' ? (
-                    <Check className="h-3.5 w-3.5 text-[#10B981]" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleCopy(PROFILE.phone, 'phone')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-4 py-2 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--accent-cerulean)]"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
-                  <span className="font-mono-code">{PROFILE.phone}</span>
-                  {copiedKey === 'phone' ? (
+                  {copiedEmail ? (
                     <Check className="h-3.5 w-3.5 text-[#10B981]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5 text-[var(--text-muted)]" />
@@ -143,7 +118,7 @@ export function Footer() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-6 text-xs text-[var(--text-muted)]">
-            <span className="font-mono-telemetry">{PROFILE.monogram}</span>
+            <span className="font-mono-telemetry">{PROFILE.name}</span>
             <span>
               © 2026 Saket Dixit • Continuous-Time AI &amp; Deterministic Systems
             </span>
