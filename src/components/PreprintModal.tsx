@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Cpu, Github, X } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Copy, Cpu, ExternalLink, Github, X } from 'lucide-react';
 import { PREPRINT_AEGIS } from '../data/projects';
 
 interface PreprintModalProps {
@@ -110,7 +110,7 @@ export function PreprintModal({ open, onClose, onLaunchTwin }: PreprintModalProp
                 <ul className="mt-2.5 space-y-2 text-sm text-[var(--text-body)]">
                   {PREPRINT_AEGIS.keyContributions.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -166,16 +166,26 @@ export function PreprintModal({ open, onClose, onLaunchTwin }: PreprintModalProp
               </div>
 
               <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
+                <a
+                  href={PREPRINT_AEGIS.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0EA5E9] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[#38BDF8]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Live Digital Twin
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
                     onLaunchTwin();
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0EA5E9] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[#38BDF8]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-chip)] px-4 py-2 text-xs font-medium text-[var(--text-heading)] hover:border-[var(--accent-cerulean)]"
                 >
                   <Cpu className="h-3.5 w-3.5" />
-                  Launch AEGIS-0.5M Digital Twin
+                  Interactive Lab
                 </button>
                 <a
                   href={PREPRINT_AEGIS.repoUrl}

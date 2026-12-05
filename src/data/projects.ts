@@ -10,7 +10,9 @@ export type InteractiveMode =
   | 'performative'
   | 'pragatigati'
   | 'materials'
-  | 'vigil-careermind';
+  | 'vigil'
+  | 'careermind'
+  | 'opticache';
 
 export interface ArchitectureStage {
   stage: string;
@@ -26,7 +28,7 @@ export interface ProjectMetric {
 
 export interface ProjectAction {
   label: string;
-  kind: 'github' | 'simulator' | 'twin' | 'map' | 'architecture';
+  kind: 'github' | 'live' | 'lab';
   url?: string;
 }
 
@@ -37,10 +39,8 @@ export interface ProjectItem {
   period: string;
   domain: string;
   categories: Exclude<ProjectCategory, 'All Work'>[];
-  featuredSpan: 'wide' | 'standard';
   telemetryTag: string;
-  summary: string;
-  highlights: string[];
+  description: string;
   stack: string[];
   actions: ProjectAction[];
   interactiveMode: InteractiveMode;
@@ -67,6 +67,7 @@ export interface PreprintData {
     value: string;
   }[];
   repoUrl: string;
+  liveUrl: string;
   bibtex: string;
 }
 
@@ -112,7 +113,8 @@ export const PREPRINT_AEGIS: PreprintData = {
     { label: 'Gimbal Slew / Blur', value: '151.17°/s • 0.020 px' },
     { label: 'p99 Edge Fusion', value: '< 0.20 ms (C++23)' },
   ],
-  repoUrl: 'https://github.com/saketdixit06/aegis-0.5m',
+  repoUrl: 'https://github.com/Sakura-hack01/AEGIS',
+  liveUrl: 'https://sakura-hack01.github.io/AEGIS/',
   bibtex: `@article{dixit2026aegis,
   title={AEGIS: Subsonic Compressible Aerodynamics, Folded Catadioptric Millimeter Imaging, and Cross-Modal Dempster-Shafer Autonomy for Autonomous Aerial Surveillance},
   author={Dixit, Saket},
@@ -137,26 +139,24 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Sep 2026 – Nov 2026',
     domain: 'Scientific ML & Computational Neuroscience',
     categories: ['Scientific ML & AI', 'Systems & Edge C++'],
-    featuredSpan: 'wide',
     telemetryTag: '0.045 MS STEP • 74.9% MSE DROP',
-    summary:
-      'Continuous-time Graph Neural ODE and Optimal Transport Conditional Flow Matching engine across 68 Desikan-Killiany cortical regions, compiled to a deterministic C++23 sliding-window runtime.',
-    highlights: [
-      'Built custom PyTorch RK4 and adaptive DOPRI5 ODE solvers with autograd across 68 Desikan-Killiany cortical regions, cutting 40%-missingness MSE from 0.235 (GRU baseline) to 0.059 (74.9% reduction).',
-      'Formulated Optimal Transport Conditional Flow Matching (OT-CFM) generative dynamics yielding calibrated 95% Bayesian confidence intervals over irregular sampling horizons.',
-      'Constructed symmetric normalized Graph Laplacians coupling DMN, Somatomotor, Visual, and Frontoparietal (FPN) functional subnetworks.',
-      'Exported graph dynamics to ONNX and engineered a zero-allocation C++23 sliding-window inference core achieving 45-µs (0.045 ms) mean step latency alongside a 60-FPS HTML5 Canvas cortical simulator.',
-    ],
+    description:
+      'Models continuous-time brain-state trajectories across 68 Desikan-Killiany cortical regions using custom PyTorch RK4 and adaptive DOPRI5 Graph Neural ODE solvers over symmetric normalized Laplacians coupling DMN, Somatomotor, Visual, and FPN subnetworks. Under 40% observation missingness, continuous dynamics reduce reconstruction MSE by 74.9% from 0.235 (GRU) to 0.059. Generative Optimal Transport Conditional Flow Matching (OT-CFM) yields calibrated 95% Bayesian uncertainty intervals across irregular horizons. Exported via ONNX into a zero-allocation C++23 ring-buffer runtime averaging 45 µs per step alongside a 60-FPS Canvas simulator.',
     stack: ['PyTorch', 'Graph Neural ODEs', 'OT-CFM', 'C++23', 'ONNX', 'HTML5 Canvas'],
     actions: [
       {
-        label: 'GitHub',
-        kind: 'github',
-        url: 'https://github.com/saketdixit06/neural-flow-connectome',
+        label: 'Live Simulator',
+        kind: 'live',
+        url: 'https://sakura-hack01.github.io/Neuro-Flow/',
       },
       {
-        label: 'Live Simulator',
-        kind: 'simulator',
+        label: 'GitHub',
+        kind: 'github',
+        url: 'https://github.com/Sakura-hack01/Neuro-Flow',
+      },
+      {
+        label: 'Inspect Lab',
+        kind: 'lab',
       },
     ],
     interactiveMode: 'connectome',
@@ -200,16 +200,9 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Mar 2026 – Jun 2026',
     domain: 'Physics Simulation, Multi-Spectral Vision & Edge Systems',
     categories: ['Systems & Edge C++', 'Scientific ML & AI'],
-    featuredSpan: 'wide',
     telemetryTag: '< 0.20 MS P99 • MACH 0.50',
-    summary:
-      'Physics-coupled Mach 0.50 blended-wing-body UAV simulation, folded catadioptric gimbal kinematics, and deterministic C++23 RGB + LWIR Dempster-Shafer onboard anomaly fusion.',
-    highlights: [
-      'Modeled Mach 0.50 subsonic compressible aerodynamics for a 1.80-m blended-wing-body UAV powered by a 220-N micro-turbine with 16.5% reserve dash thrust.',
-      'Designed dual-branch gimbal kinematics combining 16-mm wide contextual optics and a 220-mm folded Maksutov-Cassegrain telescope (151.17°/s slew, 0.020 px blur suppression).',
-      'Implemented cross-modal attention and Dempster-Shafer belief fusion over 20-MP RGB + 8–14 µm LWIR thermal imagery.',
-      'Delivered deterministic C++23 edge inference (< 0.20 ms p99 latency) with HMAC-SHA256 cryptographic alert verification and an interactive Digital Twin.',
-    ],
+    description:
+      'Couples Mach 0.50 subsonic compressible aerodynamics for a 1.80-m blended-wing-body UAV with dual-aperture optics and deterministic onboard perception. Powered by a 220-N micro-turbine holding 16.5% reserve dash thrust under Prandtl-Glauert scaling, the payload pairs a 16-mm wide imager with a 220-mm folded Maksutov-Cassegrain telescope stabilized by a 151.17°/s direct-drive gimbal capping blur at 0.020 px. Cross-modal attention and Dempster-Shafer belief fusion combine 20-MP RGB with 8–14 µm LWIR frames inside a C++23 kernel (< 0.20 ms p99 latency) signed via HMAC-SHA256, deployed as an interactive GitHub Pages Digital Twin.',
     stack: [
       'C++23',
       'Dempster-Shafer Fusion',
@@ -219,13 +212,18 @@ export const PROJECTS: ProjectItem[] = [
     ],
     actions: [
       {
-        label: 'GitHub',
-        kind: 'github',
-        url: 'https://github.com/saketdixit06/aegis-0.5m',
+        label: 'Digital Twin',
+        kind: 'live',
+        url: 'https://sakura-hack01.github.io/AEGIS/',
       },
       {
-        label: 'Digital Twin',
-        kind: 'twin',
+        label: 'GitHub',
+        kind: 'github',
+        url: 'https://github.com/Sakura-hack01/AEGIS',
+      },
+      {
+        label: 'Inspect Lab',
+        kind: 'lab',
       },
     ],
     interactiveMode: 'aegis',
@@ -269,15 +267,9 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Aug 2026 – Oct 2026',
     domain: 'ML Theory & Causal Inference',
     categories: ['Scientific ML & AI'],
-    featuredSpan: 'standard',
     telemetryTag: '1,000-NODE SBM • CAUSAL LOOKAHEAD',
-    summary:
-      'Extended performative prediction to stateful preference habituation and duopoly competition on 1,000-node network topologies with spectral cluster-randomized optimization.',
-    highlights: [
-      'Extended performative prediction theory to stateful user preference habituation and duopoly competition across 1,000-node Stochastic Block Model (SBM) and Watts-Strogatz graphs.',
-      'Benchmarked Static ERM, Repeated Risk Minimization (L-BFGS RRM), and damped performative gradient updates across shifting distribution maps.',
-      'Designed Causal Lookahead optimization pairing spectral graph clustering with cluster-randomized zero-order gradient estimates to eliminate network spillover bias.',
-    ],
+    description:
+      'Extends performative prediction theory to stateful user preference habituation, echo-chamber bifurcations, and multi-platform duopoly competition across 1,000-node Stochastic Block Model and Watts-Strogatz network graphs. Systematically benchmarks Static ERM, Repeated Risk Minimization (L-BFGS RRM), and damped performative gradient updates across shifting non-stationary distribution maps. Introduces Causal Lookahead optimization pairing spectral graph Laplacian clustering with cluster-randomized zero-order gradient estimation to suppress network spillover interference alongside an interactive web lab.',
     stack: [
       'PyTorch',
       'Performative Prediction',
@@ -286,13 +278,18 @@ export const PROJECTS: ProjectItem[] = [
     ],
     actions: [
       {
-        label: 'GitHub',
-        kind: 'github',
-        url: 'https://github.com/saketdixit06/networked-performative-dynamics',
+        label: 'Live Web Lab',
+        kind: 'live',
+        url: 'https://sakura-hack01.github.io/Network-perdormative-dynamics/',
       },
       {
-        label: 'Inspect Dynamics',
-        kind: 'simulator',
+        label: 'GitHub',
+        kind: 'github',
+        url: 'https://github.com/Sakura-hack01/Network-perdormative-dynamics',
+      },
+      {
+        label: 'Inspect Lab',
+        kind: 'lab',
       },
     ],
     interactiveMode: 'performative',
@@ -336,25 +333,24 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Oct 2026 – Nov 2026',
     domain: 'Cloud Data Engineering & Geospatial Analytics',
     categories: ['Data Engineering & Full-Stack'],
-    featuredSpan: 'standard',
     telemetryTag: '780+ DISTRICTS • MEDALLION GOLD',
-    summary:
-      'Production Databricks Medallion Lakehouse unifying heterogeneous civic infrastructure feeds into a verified Star Schema powering a 780+ district geospatial disparity explorer.',
-    highlights: [
-      'Unified raw JSON, GeoJSON, and CSV agency feeds across five Databricks Bronze, Silver, and Gold schemas into a normalized Star Schema enforced by SHA-256 batch checksums.',
-      'Built rainfall-delay risk models and disparity heuristics flagging contractor front-loading (>15% financial payout vs. verified physical progress).',
-      'Served Gold analytics tables via a PyTest-verified Python REST API powering an interactive 780+ district geospatial governance map UI.',
-    ],
-    stack: ['Databricks', 'PySpark', 'Star Schema', 'Python REST API', 'GeoJSON', 'PyTest'],
+    description:
+      'Unifies raw JSON, GeoJSON, and CSV civic agency feeds across five Databricks Bronze, Silver, and Gold schemas into a normalized Star Schema enforced by SHA-256 batch checksums, paired with real-time FastAPI WebSocket and SSE telemetry. Analytical Gold tables model monsoon rainfall-delay risk and run disparity heuristics flagging contractor front-loading whenever financial payout outpaces verified physical progress by over 15%. Served via a PyTest-verified Python REST API powering an interactive 780+ district geospatial governance dashboard tracking construction telemetry, drone/weather logs, and regional connectivity.',
+    stack: ['Databricks', 'PySpark', 'Star Schema', 'FastAPI', 'GeoJSON', 'PyTest'],
     actions: [
+      {
+        label: 'Live Map UI',
+        kind: 'live',
+        url: 'https://sakura-hack01.github.io/Pragati-gati/dashboard/index.html',
+      },
       {
         label: 'GitHub',
         kind: 'github',
-        url: 'https://github.com/saketdixit06/pragatigati-lakehouse',
+        url: 'https://github.com/Sakura-hack01/Pragati-gati',
       },
       {
-        label: 'Live Map UI',
-        kind: 'map',
+        label: 'Inspect Lab',
+        kind: 'lab',
       },
     ],
     interactiveMode: 'pragatigati',
@@ -376,7 +372,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         stage: '04 • Serving Layer',
-        component: 'Python REST API + 780+ District Map',
+        component: 'FastAPI + 780+ District GIS Map',
         spec: 'PyTest contract suite • Sub-second district drill-down queries',
       },
     ],
@@ -397,25 +393,24 @@ export const PROJECTS: ProjectItem[] = [
     period: 'Dec 2025 – May 2026',
     domain: 'AI for Science & Bayesian Optimization',
     categories: ['Scientific ML & AI'],
-    featuredSpan: 'standard',
     telemetryTag: '460K+ CRYSTALS • BOTORCH EI',
-    summary:
-      'Active-learning screening framework across 460k+ CFID-OQMD crystal structures pairing Optuna-tuned XGBoost + SHAP with Gaussian-process Bayesian Optimization.',
-    highlights: [
-      'Curated and featurized the 460k-entry CFID-OQMD crystal structure dataset for high-throughput thermodynamic and electronic property screening.',
-      'Trained Optuna-tuned XGBoost regressors with SHAP feature attribution for DFT formation energy and electronic band gap prediction.',
-      'Applied Gaussian-process Bayesian Optimization (BoTorch/GPyTorch with Expected Improvement) and heteroscedastic deep ensembles inside a Flask active-learning loop to cut costly DFT labeling overhead.',
-    ],
+    description:
+      'Explores the 460k+ entry CFID-OQMD crystal structure corpus to accelerate thermodynamic stability and electronic band-gap discovery without exhaustive density functional theory simulations. Combines Optuna-tuned XGBoost regressors and SHAP local attribution with five-model PyTorch UncertaintyNet heteroscedastic deep ensembles and Gaussian-process Bayesian Optimization (BoTorch and GPyTorch Expected Improvement). Deployed inside a closed-loop Flask active-learning pipeline and live GitHub Pages web platform featuring local sensitivity attribution, surrogate uncertainty bounds, and prioritized stoichiometry screening.',
     stack: ['XGBoost', 'BoTorch', 'GPyTorch', 'Optuna', 'SHAP', 'PyTorch', 'Flask'],
     actions: [
       {
-        label: 'GitHub',
-        kind: 'github',
-        url: 'https://github.com/saketdixit06/materials-discovery-oqmd',
+        label: 'Live Platform',
+        kind: 'live',
+        url: 'https://sakura-hack01.github.io/Materials-Discovery/',
       },
       {
-        label: 'Active Learning Lab',
-        kind: 'simulator',
+        label: 'GitHub',
+        kind: 'github',
+        url: 'https://github.com/Sakura-hack01/Materials-Discovery',
+      },
+      {
+        label: 'Inspect Lab',
+        kind: 'lab',
       },
     ],
     interactiveMode: 'materials',
@@ -427,7 +422,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         stage: '02 • Surrogate Ensemble',
-        component: 'Optuna XGBoost + Deep Ensembles',
+        component: 'Optuna XGBoost + UncertaintyNet 5×',
         spec: 'Heteroscedastic epistemic/aleatoric uncertainty + SHAP attribution',
       },
       {
@@ -437,7 +432,7 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         stage: '04 • Closed-Loop UI',
-        component: 'Flask Active-Learning Orchestrator',
+        component: 'Flask + Live GitHub Pages Portal',
         spec: 'Prioritizes candidate stoichiometries to slash DFT simulation cycles',
       },
     ],
@@ -445,71 +440,180 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Dataset Scale', value: '460k+', context: 'CFID-OQMD inorganic crystal entries' },
       { label: 'Acquisition Function', value: 'GP-EI', context: 'BoTorch / GPyTorch Bayesian Optimization' },
       { label: 'Interpretability', value: 'SHAP', context: 'Per-atom & structural feature attributions' },
-      { label: 'Uncertainty Model', value: 'Heteroscedastic', context: 'PyTorch deep ensemble variance' },
+      { label: 'Uncertainty Model', value: 'UncertaintyNet', context: '5× PyTorch deep ensemble variance' },
     ],
     equations: [
       'EI(x) = E[ max(f_min - f(x), 0) ] = (f_min - μ(x))Φ(Z) + σ(x)φ(Z)',
     ],
   },
   {
-    id: 'vigil-careermind',
-    title: 'Vigil AI & Career Mind (Distributed & Full-Stack AI Systems)',
-    shortTitle: 'Vigil AI & Career Mind',
-    period: 'Dec 2025 – Jun 2026',
-    domain: 'Real-Time Streaming & Full-Stack NLP',
-    categories: ['Data Engineering & Full-Stack', 'Systems & Edge C++'],
-    featuredSpan: 'standard',
-    telemetryTag: 'C++ STREAMING • BERT + FASTAPI',
-    summary:
-      'Dual production engineering suite uniting a C++/Python real-time operational anomaly stream (Vigil AI) with a hybrid BERT + Random Forest semantic matching engine (Career Mind).',
-    highlights: [
-      'Vigil AI: Engineered a real-time C++/Python event-stream anomaly detection pipeline identifying throughput bottlenecks and operational risks with live telemetry dashboards.',
-      'Career Mind: Built a hybrid FastAPI service (BERT semantic resume-to-JD scoring paired with a Random Forest career-track classifier) integrated with a Node.js/Express/MongoDB microservice.',
-      'Shipped a responsive React.js visual skill-gap dashboard surfacing actionable competency deltas and semantic alignment breakdowns.',
-    ],
-    stack: ['C++', 'FastAPI', 'BERT', 'React', 'Node.js', 'MongoDB', 'Random Forest'],
+    id: 'vigil-ai',
+    title: 'Vigil AI: Real-Time Fraud & Anomaly MLOps Engine',
+    shortTitle: 'Vigil AI',
+    period: 'Dec 2025 – Apr 2026',
+    domain: 'Real-Time Streaming & MLOps Observability',
+    categories: ['Systems & Edge C++', 'Data Engineering & Full-Stack'],
+    telemetryTag: '200+ TPS KAFKA • CUSUM DRIFT',
+    description:
+      'Production-grade streaming anomaly detection engine built to identify financial fraud, concept drift, and throughput bottlenecks in real time. Ingests high-velocity event streams at 200+ TPS over LZ4-compressed Kafka topics into a Flink-style sliding-window processor computing behavioral Z-scores, 1h/24h velocity ratios, geo-anomaly scores, and CUSUM drift statistics backed by a Redis feature store. Low-latency ensemble ML inference runs through C++/Python FastAPI and gRPC services, wired to Evidently AI drift auditing, Prometheus metrics, and Grafana dashboards inside a Docker deployment.',
+    stack: ['C++', 'Kafka', 'FastAPI', 'gRPC', 'Redis', 'Evidently AI', 'Docker'],
     actions: [
       {
         label: 'GitHub',
         kind: 'github',
-        url: 'https://github.com/saketdixit06/vigil-ai-careermind',
+        url: 'https://github.com/Sakura-hack01/Vigil-AI',
       },
       {
-        label: 'Inspect Pipelines',
-        kind: 'architecture',
+        label: 'Inspect Lab',
+        kind: 'lab',
       },
     ],
-    interactiveMode: 'vigil-careermind',
+    interactiveMode: 'vigil',
     architectureStages: [
       {
         stage: '01 • Stream Ingest',
-        component: 'Vigil AI C++ Event Collector',
-        spec: 'Low-overhead sliding telemetry window & bottleneck spike detector',
+        component: 'Kafka (LZ4) Transaction Producer',
+        spec: '200+ TPS multi-pattern event simulation with concept drift',
       },
       {
-        stage: '02 • NLP Inference',
-        component: 'FastAPI BERT + Random Forest',
-        spec: 'Dense cosine JD alignment + calibrated role-track classification',
+        stage: '02 • Stateful Features',
+        component: 'Flink-Style Processor + Redis',
+        spec: '1h/24h velocity, geo anomaly, Z-score & CUSUM drift checks',
       },
       {
-        stage: '03 • Data Microservice',
-        component: 'Node.js / Express + MongoDB',
-        spec: 'Session persistence, candidate profiles & skill ontology indexing',
+        stage: '03 • Ensemble Serving',
+        component: 'C++ / FastAPI + gRPC Inference',
+        spec: 'Low-latency ensemble risk scoring across sliding feature windows',
       },
       {
-        stage: '04 • Visual Analytics',
-        component: 'React Telemetry & Skill-Gap UI',
-        spec: 'Real-time operational alerts & interactive competency radar',
+        stage: '04 • MLOps Telemetry',
+        component: 'Evidently AI + Prometheus + Grafana',
+        spec: 'Automated data/concept drift alerts inside Dockerized runtime',
       },
     ],
     metrics: [
-      { label: 'Stream Core', value: 'C++ / Py', context: 'Vigil AI real-time bottleneck detector' },
-      { label: 'Semantic Scorer', value: 'BERT', context: 'Transformer embeddings via FastAPI' },
-      { label: 'Track Classifier', value: 'Random Forest', context: 'Multi-feature role taxonomy' },
-      { label: 'Persistence Stack', value: 'MERN + Py', context: 'Node.js, Express, MongoDB & React' },
+      { label: 'Stream Throughput', value: '200+ TPS', context: 'LZ4-compressed Kafka topics' },
+      { label: 'Drift Detector', value: 'CUSUM', context: 'Evidently AI automated auditing' },
+      { label: 'Inference Transport', value: 'gRPC / REST', context: 'C++ & FastAPI hybrid runtime' },
+      { label: 'Feature Cache', value: 'Redis', context: 'Real-time 1h / 24h velocity store' },
+    ],
+    equations: [
+      'S_t = max(0, S_{t-1} + (x_t - μ_0 - k))   (CUSUM online drift detector)',
+    ],
+  },
+  {
+    id: 'career-mind',
+    title: 'Career Mind: Full-Stack AI Career Architect & Skill-Gap Platform',
+    shortTitle: 'Career Mind',
+    period: 'Jan 2026 – Jun 2026',
+    domain: 'Full-Stack NLP & Competency Intelligence',
+    categories: ['Data Engineering & Full-Stack'],
+    telemetryTag: 'BERT + GEMINI AI • MERN + FASTAPI',
+    description:
+      'Full-stack AI career guidance and competency intelligence platform pairing a hybrid FastAPI ML service with a MERN microservice architecture. Combines BERT semantic resume-to-job-description scoring and a Random Forest career-track classifier with Google Gemini AI for 24/7 interactive mentorship, automated portfolio synthesis, and role-aligned resume generation. A Node.js, Express, and MongoDB backend handles JWT plus email-OTP authentication and persistent roadmap state, powering a responsive React 18 skill-gap dashboard visualizing competency deltas and milestone timelines across target engineering tracks.',
+    stack: ['React 18', 'FastAPI', 'BERT', 'Random Forest', 'Node.js', 'MongoDB', 'Gemini AI'],
+    actions: [
+      {
+        label: 'Live App',
+        kind: 'live',
+        url: 'https://carrer-mind.vercel.app',
+      },
+      {
+        label: 'GitHub',
+        kind: 'github',
+        url: 'https://github.com/Sakura-hack01/CarrerMind',
+      },
+      {
+        label: 'Inspect Lab',
+        kind: 'lab',
+      },
+    ],
+    interactiveMode: 'careermind',
+    architectureStages: [
+      {
+        stage: '01 • Client Workspace',
+        component: 'React 18 Skill-Gap & Roadmap UI',
+        spec: 'Interactive competency breakdown, resume & portfolio builder',
+      },
+      {
+        stage: '02 • Auth & State API',
+        component: 'Node.js / Express + MongoDB',
+        spec: 'JWT + email OTP verification, profile & milestone persistence',
+      },
+      {
+        stage: '03 • Semantic Scorer',
+        component: 'FastAPI BERT + Random Forest',
+        spec: 'Dense cosine JD alignment & multi-feature career-track classifier',
+      },
+      {
+        stage: '04 • Mentor Copilot',
+        component: 'Google Gemini AI Orchestrator',
+        spec: '24/7 context-aware interview prep & custom learning trajectories',
+      },
+    ],
+    metrics: [
+      { label: 'Semantic Matching', value: 'BERT', context: 'Dense resume-to-JD cosine scoring' },
+      { label: 'Track Classifier', value: 'Random Forest', context: 'Calibrated engineering role mapping' },
+      { label: 'AI Mentorship', value: 'Gemini AI', context: '24/7 roadmap & interview copilot' },
+      { label: 'Application Stack', value: 'MERN + Py', context: 'React 18, Express, MongoDB & FastAPI' },
     ],
     equations: [
       'sim(r, j) = (E_BERT(r) · E_BERT(j)) / (||E_BERT(r)|| · ||E_BERT(j)||)',
+    ],
+  },
+  {
+    id: 'opti-cache',
+    title: 'Opti-Cache: Predictive Bayesian Redis Prefetching Engine',
+    shortTitle: 'Opti-Cache',
+    period: 'Feb 2026 – May 2026',
+    domain: 'ML-Driven Systems & Predictive Caching',
+    categories: ['Systems & Edge C++', 'Scientific ML & AI', 'Data Engineering & Full-Stack'],
+    telemetryTag: '-40% CACHE MISSES • GP-BO PREFETCH',
+    description:
+      'Intelligent predictive caching middleware engineered to eliminate cold-read latency spikes by pre-warming Redis before client database requests arrive. Trains BoTorch and GPyTorch Gaussian Process surrogate models on live user session trajectories to infer transition probabilities across document access graphs, proactively prefetching the top-3 predicted MongoDB records into Redis ahead of demand. Implemented across a multi-service Node.js API and Python Bayesian inference engine that adapts online to shifting traffic distributions, cutting cache misses by up to 40% while slashing average tail read latency.',
+    stack: ['Redis', 'BoTorch', 'GPyTorch', 'Node.js', 'Python', 'MongoDB'],
+    actions: [
+      {
+        label: 'GitHub',
+        kind: 'github',
+        url: 'https://github.com/Sakura-hack01/Opti-Cache',
+      },
+      {
+        label: 'Inspect Lab',
+        kind: 'lab',
+      },
+    ],
+    interactiveMode: 'opticache',
+    architectureStages: [
+      {
+        stage: '01 • Session Telemetry',
+        component: 'Node.js Predictive Middleware',
+        spec: 'Streams real-time endpoint & record access sequences',
+      },
+      {
+        stage: '02 • GP Surrogate',
+        component: 'BoTorch / GPyTorch Inference Engine',
+        spec: 'Learns online transition likelihoods across user behavior patterns',
+      },
+      {
+        stage: '03 • Pre-Warming',
+        component: 'Top-3 Proactive Redis Loader',
+        spec: 'Hydrates high-probability MongoDB records prior to client reads',
+      },
+      {
+        stage: '04 • Hit Acceleration',
+        component: 'Sub-Millisecond Memory Serving',
+        spec: 'Up to 40% reduction in cache misses & smoother tail latency',
+      },
+    ],
+    metrics: [
+      { label: 'Cache Miss Reduction', value: 'Up to 40%', context: 'Via online GP session prediction' },
+      { label: 'Prefetch Horizon', value: 'Top-3 Keys', context: 'Proactive Redis pre-warming policy' },
+      { label: 'Surrogate Backend', value: 'BoTorch / GP', context: 'Continuous behavioral adaptation' },
+      { label: 'Data Fabric', value: 'Redis + Mongo', context: 'Node.js API & Python ML sidecar' },
+    ],
+    equations: [
+      'P(k_{t+1} | s_t) ~ GP(μ(s_t), κ(s_t, s_t\'))   ⇒   Prefetch Top-3 into Redis',
     ],
   },
 ];

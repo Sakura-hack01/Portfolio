@@ -8,6 +8,7 @@ import {
   Menu,
   Moon,
   Sun,
+  Terminal,
   X,
 } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
@@ -29,11 +30,9 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
       >
         <a
           href="#top"
-          className="font-mono-telemetry flex items-center gap-2.5 text-[var(--text-heading)] transition-opacity hover:opacity-80"
+          className="font-mono-telemetry flex items-center gap-2 text-[var(--text-heading)] transition-opacity hover:opacity-80"
         >
-          <span className="relative flex h-2 w-2 items-center justify-center">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent-cerulean)] shadow-[0_0_12px_var(--accent-cerulean)]" />
-          </span>
+          <Terminal className="h-3.5 w-3.5 text-[var(--accent-cerulean)]" />
           <span className="whitespace-nowrap text-[11px] font-medium tracking-[0.11em]">
             {PROFILE.name}
           </span>

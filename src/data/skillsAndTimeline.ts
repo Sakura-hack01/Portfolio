@@ -62,6 +62,7 @@ export const TECHNICAL_PILLARS: TechnicalPillar[] = [
       { name: 'Medallion Lakehouse', detail: 'Bronze / Silver / Gold lineage with SHA-256 checks' },
       { name: 'Star Schema Modeling', detail: 'High-throughput fact & dimension analytical tables' },
       { name: 'AWS Cloud Stack', detail: 'S3, Glue, Athena, EMR, Redshift & Lambda' },
+      { name: 'Redis & Kafka', detail: 'Bayesian predictive pre-warming & 200+ TPS event streams' },
       { name: 'SQL & MongoDB', detail: 'Relational governance stores & document microservices' },
     ],
   },

@@ -1,3 +1,4 @@
+import { BrainCircuit, Cpu, Database, Layers } from 'lucide-react';
 import { TECHNICAL_PILLARS, type TechnicalPillar } from '../data/skillsAndTimeline';
 import { AmbientCard } from './AmbientCard';
 
@@ -7,6 +8,20 @@ const ACCENT_MAP: Record<TechnicalPillar['accent'], string> = {
   indigo: 'var(--accent-indigo)',
   cyan: 'var(--accent-cyan)',
 };
+
+function getPillarIcon(id: string, color: string) {
+  switch (id) {
+    case 'scientific-ml':
+      return <BrainCircuit className="h-4 w-4 shrink-0" style={{ color }} />;
+    case 'systems-edge':
+      return <Cpu className="h-4 w-4 shrink-0" style={{ color }} />;
+    case 'data-cloud':
+      return <Database className="h-4 w-4 shrink-0" style={{ color }} />;
+    case 'fullstack-vision':
+    default:
+      return <Layers className="h-4 w-4 shrink-0" style={{ color }} />;
+  }
+}
 
 export function TechnicalMatrixSection() {
   return (
@@ -57,10 +72,9 @@ export function TechnicalMatrixSection() {
                       {pillar.subtitle}
                     </p>
                   </div>
-                  <span
-                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: accent, boxShadow: `0 0 12px ${accent}` }}
-                  />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-pill)]">
+                    {getPillarIcon(pillar.id, accent)}
+                  </div>
                 </div>
 
                 <div className="mt-4 divide-y divide-[var(--border-hairline)]">

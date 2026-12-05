@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, ArrowRight, ArrowUpRight, BarChart3, Github, Layers, X } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  ExternalLink,
+  Github,
+  Layers,
+  X,
+} from 'lucide-react';
 import type { ProjectItem } from '../data/projects';
 import { ProjectInteractiveLabs } from './ProjectInteractiveLabs';
 
@@ -39,6 +48,7 @@ export function ProjectModal({
   }, [project, onClose]);
 
   const githubAction = project?.actions.find((a) => a.kind === 'github' && a.url);
+  const liveAction = project?.actions.find((a) => a.kind === 'live' && a.url);
 
   return (
     <AnimatePresence>
@@ -135,18 +145,33 @@ export function ProjectModal({
                 </button>
               </div>
 
-              {githubAction?.url && (
-                <a
-                  href={githubAction.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--accent-cerulean)]"
-                >
-                  <Github className="h-3.5 w-3.5" />
-                  <span>Repository</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {liveAction?.url && (
+                  <a
+                    href={liveAction.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-heading)] px-3.5 py-1.5 text-xs font-medium text-[var(--bg-canvas)] transition-colors hover:bg-[var(--accent-cerulean)] hover:text-[#06090F]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>{liveAction.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
+                {githubAction?.url && (
+                  <a
+                    href={githubAction.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--accent-cerulean)]"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    <span>Repository</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
 
             <div className="mt-6">
@@ -177,17 +202,12 @@ export function ProjectModal({
                   </div>
 
                   <div>
-                    <h3 className="font-mono-telemetry mb-3 text-[11px] text-[var(--text-muted)]">
-                      SYSTEM IMPLEMENTATION HIGHLIGHTS
+                    <h3 className="font-mono-telemetry mb-2.5 text-[11px] text-[var(--text-muted)]">
+                      SYSTEM OVERVIEW
                     </h3>
-                    <ul className="space-y-2.5 text-sm leading-relaxed text-[var(--text-body)]">
-                      {project.highlights.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-cerulean)]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <p className="text-sm leading-[1.75] text-[var(--text-body)]">
+                      {project.description}
+                    </p>
                   </div>
 
                   <div className="flex flex-wrap gap-1.5">

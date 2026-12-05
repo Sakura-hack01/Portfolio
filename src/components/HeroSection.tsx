@@ -1,5 +1,14 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import {
+  Activity,
+  ArrowDownRight,
+  ArrowUpRight,
+  Atom,
+  Gauge,
+  GraduationCap,
+  ShieldCheck,
+  TrendingDown,
+} from 'lucide-react';
 import { HERO_TELEMETRY, PROFILE } from '../data/profile';
 import { ConnectomeCanvas } from './ConnectomeCanvas';
 
@@ -9,6 +18,20 @@ interface HeroSectionProps {
 }
 
 const EASE_CINEMATIC = [0.16, 1, 0.3, 1] as const;
+
+function getStatIcon(index: number) {
+  switch (index) {
+    case 0:
+      return <Gauge className="h-4 w-4 text-[#10B981]" />;
+    case 1:
+      return <TrendingDown className="h-4 w-4 text-[var(--accent-cerulean)]" />;
+    case 2:
+      return <ShieldCheck className="h-4 w-4 text-[var(--accent-cyan)]" />;
+    case 3:
+    default:
+      return <Atom className="h-4 w-4 text-[var(--accent-indigo)]" />;
+  }
+}
 
 export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
   return (
@@ -54,10 +77,7 @@ export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
           transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
           className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 backdrop-blur-xl"
         >
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
-          </span>
+          <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
           <span className="font-mono-telemetry truncate text-[10px] tracking-[0.11em] text-[var(--text-body)]">
             {PROFILE.statusPill}
           </span>
@@ -122,7 +142,7 @@ export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
           </button>
 
           <span className="font-mono-telemetry ml-auto hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-[10px] text-[var(--text-muted)] backdrop-blur-md md:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cyan)]" />
+            <Activity className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
             68-ROI Cortical ODE Field • 60 FPS
           </span>
         </motion.div>
@@ -144,7 +164,7 @@ export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
                 <span className="font-mono-code text-2xl font-medium tracking-[-0.03em] text-[var(--text-heading)] sm:text-[1.7rem]">
                   {stat.value}
                 </span>
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                {getStatIcon(idx)}
               </div>
               <p className="font-mono-telemetry mt-2.5 text-[10px] text-[var(--accent-cerulean)]">
                 {stat.label}

@@ -3,107 +3,49 @@ import { motion } from 'framer-motion';
 import {
   Activity,
   ArrowUpRight,
+  Atom,
+  Compass,
   Cpu,
+  Database,
   ExternalLink,
   Github,
   Layers,
-  Map as MapIcon,
+  Network,
+  Zap,
 } from 'lucide-react';
 import {
   FILTER_CATEGORIES,
   PROJECTS,
-  type ProjectAction,
   type ProjectCategory,
   type ProjectItem,
 } from '../data/projects';
 import { AmbientCard } from './AmbientCard';
+import { ProjectCardBackdrop } from './ProjectCardBackdrop';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem, initialTab?: 'architecture' | 'lab' | 'metrics') => void;
 }
 
-function getActionIcon(kind: ProjectAction['kind']) {
-  switch (kind) {
-    case 'github':
-      return <Github className="h-3.5 w-3.5" />;
-    case 'simulator':
+function getDomainIcon(projectId: string) {
+  switch (projectId) {
+    case 'neural-flow-connectome':
       return <Activity className="h-3.5 w-3.5 text-[var(--accent-cerulean)]" />;
-    case 'twin':
+    case 'aegis-05m':
       return <Cpu className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />;
-    case 'map':
-      return <MapIcon className="h-3.5 w-3.5 text-[#10B981]" />;
-    case 'architecture':
-      return <Layers className="h-3.5 w-3.5 text-[var(--accent-indigo)]" />;
+    case 'networked-performative-dynamics':
+      return <Network className="h-3.5 w-3.5 text-[var(--accent-indigo)]" />;
+    case 'pragatigati-lakehouse':
+      return <Database className="h-3.5 w-3.5 text-[#10B981]" />;
+    case 'materials-discovery-oqmd':
+      return <Atom className="h-3.5 w-3.5 text-[var(--accent-cerulean)]" />;
+    case 'vigil-ai':
+      return <Activity className="h-3.5 w-3.5 text-[#10B981]" />;
+    case 'career-mind':
+      return <Compass className="h-3.5 w-3.5 text-[var(--accent-indigo)]" />;
+    case 'opti-cache':
     default:
-      return <ExternalLink className="h-3.5 w-3.5" />;
+      return <Zap className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />;
   }
-}
-
-function BentoMicroVisual({ id }: { id: string }) {
-  if (id === 'neural-flow-connectome') {
-    return (
-      <div className="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3.5 py-2.5">
-        <div className="flex items-center justify-between text-[10px]">
-          <span className="font-mono-telemetry text-[var(--accent-cerulean)]">
-            OT-CFM CORTICAL TRAJECTORY
-          </span>
-          <span className="font-mono-code text-[#10B981]">MSE 0.235 → 0.059</span>
-        </div>
-        <svg viewBox="0 0 320 56" className="mt-1.5 h-12 w-full">
-          <path
-            d="M 8 36 C 65 10, 120 48, 175 22 C 230 0, 275 44, 312 18 L 312 32 C 275 52, 230 14, 175 34 C 120 56, 65 24, 8 44 Z"
-            fill="rgba(56, 189, 248, 0.14)"
-          />
-          <path
-            d="M 8 40 C 65 17, 120 52, 175 28 C 230 7, 275 48, 312 25"
-            fill="none"
-            stroke="#38BDF8"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M 8 40 C 70 28, 130 14, 180 42 C 235 28, 280 12, 312 38"
-            fill="none"
-            stroke="rgba(148, 163, 184, 0.45)"
-            strokeWidth="1"
-            strokeDasharray="3 3"
-          />
-        </svg>
-      </div>
-    );
-  }
-
-  if (id === 'aegis-05m') {
-    return (
-      <div className="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3.5 py-2.5">
-        <div className="flex items-center justify-between text-[10px]">
-          <span className="font-mono-telemetry text-[var(--accent-cyan)]">
-            RGB + 8–14 µM LWIR FUSION
-          </span>
-          <span className="font-mono-code text-[#10B981]">p99 &lt; 0.20 ms</span>
-        </div>
-        <svg viewBox="0 0 320 56" className="mt-1.5 h-12 w-full">
-          <line x1="16" y1="16" x2="150" y2="28" stroke="#38BDF8" strokeWidth="1.2" />
-          <line x1="16" y1="42" x2="150" y2="28" stroke="#818CF8" strokeWidth="1.2" />
-          <line x1="150" y1="28" x2="304" y2="28" stroke="#10B981" strokeWidth="1.6" />
-          <circle cx="16" cy="16" r="4" fill="#38BDF8" />
-          <circle cx="16" cy="42" r="4" fill="#818CF8" />
-          <circle cx="150" cy="28" r="7" fill="rgba(45, 212, 191, 0.2)" stroke="#2DD4BF" />
-          <circle cx="304" cy="28" r="5" fill="#10B981" />
-          <text x="26" y="19" fill="var(--text-muted)" fontSize="8" fontFamily="JetBrains Mono">
-            20-MP RGB
-          </text>
-          <text x="26" y="45" fill="var(--text-muted)" fontSize="8" fontFamily="JetBrains Mono">
-            LWIR THERMAL
-          </text>
-          <text x="164" y="21" fill="var(--text-heading)" fontSize="8" fontFamily="JetBrains Mono">
-            D-S BELIEF
-          </text>
-        </svg>
-      </div>
-    );
-  }
-
-  return null;
 }
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
@@ -139,8 +81,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               &amp; Case Studies
             </h2>
             <p className="mt-3 max-w-2xl text-[15px] text-[var(--text-muted)]">
-              Open any case study to inspect system blueprints, governing equations, and live
-              domain simulators without leaving the workspace.
+              Each system stands as an independent engineering module—launch live deployments,
+              inspect architectures, or open domain simulators directly.
             </p>
           </div>
 
@@ -183,12 +125,15 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             <AmbientCard
               key={project.id}
               delay={index * 0.04}
-              className="flex flex-col p-6 sm:p-7 lg:col-span-6"
+              className="flex flex-col lg:col-span-6"
             >
-              <div className="flex h-full flex-col">
+              <ProjectCardBackdrop projectId={project.id} />
+
+              <div className="relative z-10 flex h-full flex-col p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-telemetry text-[10px] text-[#10B981]">
-                    {project.telemetryTag}
+                  <span className="font-mono-telemetry inline-flex items-center gap-1.5 text-[10px] text-[#10B981]">
+                    {getDomainIcon(project.id)}
+                    <span>{project.telemetryTag}</span>
                   </span>
                   <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
                     {project.period}
@@ -199,7 +144,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {project.domain}
                 </p>
 
-                <h3 className="font-display mt-2 text-xl font-medium leading-snug text-[var(--text-heading)] sm:text-[1.35rem]">
+                <h3 className="font-display mt-2 text-xl font-medium leading-snug text-[var(--text-heading)] sm:text-[1.32rem]">
                   <button
                     type="button"
                     onClick={() => onSelectProject(project, 'architecture')}
@@ -209,26 +154,15 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </button>
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-[1.7] text-[var(--text-body)]">
-                  {project.summary}
+                <p className="mt-3.5 text-[14px] leading-[1.72] text-[var(--text-body)]">
+                  {project.description}
                 </p>
 
-                <BentoMicroVisual id={project.id} />
-
-                <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-[var(--text-body)]">
-                  {project.highlights.map((bullet, bulletIdx) => (
-                    <li key={bulletIdx} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent-cerulean)]" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap gap-1.5 pt-2">
+                <div className="mt-5 flex flex-wrap gap-1.5 pt-1">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono-telemetry rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-2.5 py-0.5 text-[10px] text-[var(--text-muted)]"
+                      className="font-mono-telemetry rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-2.5 py-0.5 text-[10px] text-[var(--text-muted)] backdrop-blur-sm"
                     >
                       {tech}
                     </span>
@@ -238,6 +172,22 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-5">
                   <div className="flex flex-wrap items-center gap-2">
                     {project.actions.map((action) => {
+                      if (action.kind === 'live' && action.url) {
+                        return (
+                          <a
+                            key={action.label}
+                            href={action.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-heading)] px-3.5 py-1.5 text-xs font-medium text-[var(--bg-canvas)] transition-colors hover:bg-[var(--accent-cerulean)] hover:text-[#06090F]"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>{action.label}</span>
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        );
+                      }
+
                       if (action.kind === 'github' && action.url) {
                         return (
                           <a
@@ -247,7 +197,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-strong)]"
                           >
-                            {getActionIcon(action.kind)}
+                            <Github className="h-3.5 w-3.5" />
                             <span>{action.label}</span>
                             <ArrowUpRight className="h-3 w-3 text-[var(--text-muted)]" />
                           </a>
@@ -261,7 +211,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                           onClick={() => onSelectProject(project, 'lab')}
                           className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(56,189,248,0.28)] bg-[rgba(56,189,248,0.08)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-cerulean)] transition-colors hover:bg-[rgba(56,189,248,0.16)]"
                         >
-                          {getActionIcon(action.kind)}
+                          <Layers className="h-3.5 w-3.5" />
                           <span>{action.label}</span>
                         </button>
                       );

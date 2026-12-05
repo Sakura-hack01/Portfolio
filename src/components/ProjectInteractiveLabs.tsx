@@ -18,8 +18,12 @@ export function ProjectInteractiveLabs({ mode }: ProjectInteractiveLabsProps) {
       return <PragatiGatiMapLab />;
     case 'materials':
       return <MaterialsDiscoveryLab />;
-    case 'vigil-careermind':
-      return <VigilCareerMindLab />;
+    case 'vigil':
+      return <VigilAiLab />;
+    case 'careermind':
+      return <CareerMindLab />;
+    case 'opticache':
+      return <OptiCacheLab />;
     default:
       return null;
   }
@@ -484,7 +488,7 @@ function MaterialsDiscoveryLab() {
                   : 'border-[var(--border-hairline)] bg-[var(--bg-chip)] text-[var(--text-muted)]'
               }`}
             >
-              Rank by {p === 'EI' ? 'BoTorch EI' : 'Ensemble σ'}
+              Rank by {p === 'EI' ? 'BoTorch EI' : 'UncertaintyNet σ'}
             </button>
           ))}
         </div>
@@ -515,89 +519,194 @@ function MaterialsDiscoveryLab() {
   );
 }
 
-function VigilCareerMindLab() {
-  const [subsystem, setSubsystem] = useState<'vigil' | 'careermind'>('vigil');
+function VigilAiLab() {
+  const [driftScore, setDriftScore] = useState(0.22);
+  const cusumAlert = driftScore >= 0.45;
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2">
+      <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-4">
+        <div className="flex items-center justify-between">
+          <label htmlFor="drift-slider" className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
+            SIMULATED CONCEPT DRIFT INTENSITY
+          </label>
+          <span className="font-mono-code text-xs font-semibold text-[var(--text-heading)]">
+            δ = {driftScore.toFixed(2)}
+          </span>
+        </div>
+        <input
+          id="drift-slider"
+          type="range"
+          min="0.05"
+          max="0.90"
+          step="0.05"
+          value={driftScore}
+          onChange={(e) => setDriftScore(parseFloat(e.target.value))}
+          className="mt-3 w-full accent-[#10B981]"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            KAFKA INGESTION
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[#10B981]">200+ TPS (LZ4)</p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            CUSUM / EVIDENTLY
+          </span>
+          <p
+            className={`font-mono-code mt-1 text-sm font-semibold ${
+              cusumAlert ? 'text-rose-400' : 'text-[var(--accent-cerulean)]'
+            }`}
+          >
+            {cusumAlert ? 'Drift Triggered' : 'Nominal Window'}
+          </p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            SERVING LAYER
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--text-heading)]">
+            gRPC + FastAPI
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const TRACK_PRESETS = [
+  { track: 'Systems & Edge AI Engineer', bert: '0.93', rf: '96%', delta: 'CUDA / SIMD Profiling' },
+  { track: 'Scientific ML Researcher', bert: '0.91', rf: '94%', delta: 'Bayesian Quadrature' },
+  { track: 'Cloud Lakehouse Architect', bert: '0.89', rf: '92%', delta: 'Delta Lake CDC' },
+];
+
+function CareerMindLab() {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const current = TRACK_PRESETS[selectedIdx];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-1.5">
+        {TRACK_PRESETS.map((preset, idx) => (
+          <button
+            key={preset.track}
+            type="button"
+            onClick={() => setSelectedIdx(idx)}
+            className={`font-mono-telemetry rounded-lg border px-2.5 py-1 text-[10px] ${
+              selectedIdx === idx
+                ? 'border-[var(--accent-indigo)] bg-[rgba(129,140,248,0.16)] text-[var(--accent-indigo)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-chip)] text-[var(--text-muted)]'
+            }`}
+          >
+            {preset.track}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            BERT COSINE ALIGNMENT
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--accent-indigo)]">
+            {current.bert}
+          </p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            RANDOM FOREST CONFIDENCE
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[#10B981]">{current.rf}</p>
+        </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            TOP SKILL DELTA
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--text-heading)]">
+            {current.delta}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OptiCacheLab() {
+  const [prefetchEnabled, setPrefetchEnabled] = useState(true);
+  const [sessionRegularity, setSessionRegularity] = useState(0.75);
+
+  const baselineHitRate = 52 + sessionRegularity * 10;
+  const missReduction = prefetchEnabled ? Math.round(22 + sessionRegularity * 18) : 0;
+  const effectiveHitRate = Math.min(96, baselineHitRate + (100 - baselineHitRate) * (missReduction / 100));
+  const avgLatencyMs = prefetchEnabled ? (18.4 - sessionRegularity * 11.2).toFixed(1) : '24.8';
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-4">
+        <div className="flex-1 min-w-[200px]">
+          <div className="flex items-center justify-between">
+            <label htmlFor="session-slider" className="font-mono-telemetry text-[11px] text-[var(--accent-cyan)]">
+              SESSION TRANSITION PREDICTABILITY
+            </label>
+            <span className="font-mono-code text-xs font-semibold text-[var(--text-heading)]">
+              {(sessionRegularity * 100).toFixed(0)}%
+            </span>
+          </div>
+          <input
+            id="session-slider"
+            type="range"
+            min="0.20"
+            max="1.00"
+            step="0.05"
+            value={sessionRegularity}
+            onChange={(e) => setSessionRegularity(parseFloat(e.target.value))}
+            className="mt-2.5 w-full accent-[#2DD4BF]"
+          />
+        </div>
+
         <button
           type="button"
-          onClick={() => setSubsystem('vigil')}
+          onClick={() => setPrefetchEnabled((prev) => !prev)}
           className={`font-mono-telemetry rounded-lg border px-3 py-1.5 text-[10px] ${
-            subsystem === 'vigil'
-              ? 'border-[var(--accent-cerulean)] bg-[rgba(56,189,248,0.14)] text-[var(--accent-cerulean)]'
-              : 'border-[var(--border-hairline)] bg-[var(--bg-chip)] text-[var(--text-muted)]'
+            prefetchEnabled
+              ? 'border-[#10B981] bg-[rgba(16,185,129,0.14)] text-[#10B981]'
+              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
           }`}
         >
-          Vigil AI (C++ Stream)
-        </button>
-        <button
-          type="button"
-          onClick={() => setSubsystem('careermind')}
-          className={`font-mono-telemetry rounded-lg border px-3 py-1.5 text-[10px] ${
-            subsystem === 'careermind'
-              ? 'border-[var(--accent-indigo)] bg-[rgba(129,140,248,0.16)] text-[var(--accent-indigo)]'
-              : 'border-[var(--border-hairline)] bg-[var(--bg-chip)] text-[var(--text-muted)]'
-          }`}
-        >
-          Career Mind (BERT + FastAPI)
+          {prefetchEnabled ? 'GP Top-3 Prefetch: ON' : 'Standard LRU Only'}
         </button>
       </div>
 
-      {subsystem === 'vigil' ? (
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
-            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
-              INGESTION ENGINE
-            </span>
-            <p className="font-mono-code mt-1 text-sm font-semibold text-[#10B981]">C++ Event Core</p>
-          </div>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
-            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
-              DETECTION MODE
-            </span>
-            <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--accent-cerulean)]">
-              Bottleneck &amp; Risk
-            </p>
-          </div>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
-            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
-              LIVE TELEMETRY
-            </span>
-            <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--text-heading)]">
-              Stream Dashboard
-            </p>
-          </div>
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            REDIS HIT RATE
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[#10B981]">
+            {effectiveHitRate.toFixed(1)}%
+          </p>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
-            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
-              SEMANTIC SCORING
-            </span>
-            <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--accent-indigo)]">
-              FastAPI + BERT
-            </p>
-          </div>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
-            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
-              TRACK CLASSIFIER
-            </span>
-            <p className="font-mono-code mt-1 text-sm font-semibold text-[#10B981]">
-              Random Forest
-            </p>
-          </div>
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
-            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
-              API &amp; STORAGE
-            </span>
-            <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--text-heading)]">
-              Node + MongoDB
-            </p>
-          </div>
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            CACHE MISS REDUCTION
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--accent-cerulean)]">
+            -{missReduction}%
+          </p>
         </div>
-      )}
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] p-3.5">
+          <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+            MEAN READ LATENCY
+          </span>
+          <p className="font-mono-code mt-1 text-sm font-semibold text-[var(--text-heading)]">
+            {avgLatencyMs} ms
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BookOpen, Cpu, Github } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Cpu, FileText, Github } from 'lucide-react';
 import { PREPRINT_AEGIS } from '../data/projects';
 import { AmbientCard } from './AmbientCard';
 
@@ -44,7 +44,7 @@ export function PreprintSpotlight({
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-mono-telemetry inline-flex items-center gap-2 rounded-full border border-[rgba(56,189,248,0.3)] bg-[rgba(56,189,248,0.08)] px-3 py-1 text-[10px] text-[var(--accent-cerulean)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cerulean)]" />
+                  <FileText className="h-3 w-3 text-[var(--accent-cerulean)]" />
                   {PREPRINT_AEGIS.badge}
                 </span>
                 <span className="font-mono-telemetry text-[10px] text-[#10B981]">
@@ -76,15 +76,16 @@ export function PreprintSpotlight({
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={onOpenDigitalTwin}
+                <a
+                  href={PREPRINT_AEGIS.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-pill)] px-5 py-2.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--accent-cerulean)] hover:text-[var(--accent-cerulean)]"
                 >
                   <Cpu className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
                   <span>Interactive Digital Twin</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
+                </a>
 
                 <a
                   href={PREPRINT_AEGIS.repoUrl}
@@ -96,6 +97,15 @@ export function PreprintSpotlight({
                   <span>GitHub Repository</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={onOpenDigitalTwin}
+                  className="font-mono-telemetry inline-flex items-center gap-1.5 px-2 py-1 text-[10px] text-[var(--text-muted)] transition-colors hover:text-[var(--accent-cerulean)]"
+                >
+                  <span>Local Lab</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </button>
               </div>
             </div>
 
@@ -127,11 +137,14 @@ export function PreprintSpotlight({
                     strokeWidth="1.2"
                     strokeDasharray="4 4"
                   />
-                  <motion.circle
-                    r="3.2"
-                    fill="#38BDF8"
-                    animate={{ cx: [28, 180, 332], cy: [60, 41, 60] }}
-                    transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                  <motion.path
+                    d="M 28 60 Q 105 22, 180 60 T 332 60"
+                    fill="none"
+                    stroke="#38BDF8"
+                    strokeWidth="2.2"
+                    strokeDasharray="16 90"
+                    animate={{ strokeDashoffset: [0, -212] }}
+                    transition={{ duration: 3.4, repeat: Infinity, ease: 'linear' }}
                   />
                   <circle cx="28" cy="60" r="14" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="1" />
                   <text x="28" y="63" textAnchor="middle" fill="var(--text-heading)" fontSize="8" fontFamily="JetBrains Mono">

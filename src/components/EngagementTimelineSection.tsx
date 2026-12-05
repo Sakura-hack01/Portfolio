@@ -1,6 +1,22 @@
-import { Award, Globe2, MapPin } from 'lucide-react';
+import { Award, Cloud, Compass, GitBranch, Globe2, MapPin, Trophy } from 'lucide-react';
 import { ENGAGEMENT_TIMELINE } from '../data/skillsAndTimeline';
 import { AmbientCard } from './AmbientCard';
+
+function getTimelineNodeIcon(id: string) {
+  switch (id) {
+    case 'hpair-2026':
+      return <Globe2 className="h-3 w-3 text-[var(--accent-cerulean)]" />;
+    case 'gssoc-2026':
+      return <GitBranch className="h-3 w-3 text-[var(--accent-cyan)]" />;
+    case 'oracle-ai-2026':
+      return <Cloud className="h-3 w-3 text-[var(--accent-indigo)]" />;
+    case 'hackfest-2025':
+      return <Trophy className="h-3 w-3 text-[#10B981]" />;
+    case 'sih-2023':
+    default:
+      return <Compass className="h-3 w-3 text-[var(--accent-cerulean)]" />;
+  }
+}
 
 export function EngagementTimelineSection() {
   return (
@@ -28,10 +44,10 @@ export function EngagementTimelineSection() {
           </div>
         </div>
 
-        <div className="relative pl-6 sm:pl-8">
+        <div className="relative pl-8 sm:pl-10">
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-2 w-px bg-gradient-to-b from-[var(--accent-cerulean)] via-[var(--accent-indigo)] to-transparent sm:left-3"
+            className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[var(--accent-cerulean)] via-[var(--accent-indigo)] to-transparent sm:left-3.5"
           />
 
           <div className="space-y-5">
@@ -39,9 +55,9 @@ export function EngagementTimelineSection() {
               <div key={entry.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute top-7 -left-[22px] flex h-3 w-3 items-center justify-center rounded-full border border-[var(--accent-cerulean)] bg-[var(--bg-canvas)] sm:-left-[26px]"
+                  className="absolute top-6 -left-[31px] flex h-6 w-6 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] sm:-left-[37px]"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-cerulean)]" />
+                  {getTimelineNodeIcon(entry.id)}
                 </span>
 
                 <AmbientCard delay={idx * 0.05} className="p-6 sm:p-7">
@@ -50,7 +66,6 @@ export function EngagementTimelineSection() {
                       <span className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
                         {entry.date}
                       </span>
-                      <span className="text-[var(--text-muted)]">•</span>
                       <span className="font-mono-telemetry rounded-full border border-[rgba(16,185,129,0.28)] bg-[rgba(16,185,129,0.08)] px-2.5 py-0.5 text-[10px] text-[#10B981]">
                         {entry.badge}
                       </span>
