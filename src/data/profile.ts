@@ -1,18 +1,3 @@
-export type RoleTrackId =
-  | 'all'
-  | 'research'
-  | 'ai-ml'
-  | 'fullstack'
-  | 'devops-cloud'
-  | 'data';
-
-export interface RoleTrack {
-  id: RoleTrackId;
-  label: string;
-  shortLabel: string;
-  focusLine: string;
-}
-
 export interface TelemetryStat {
   value: string;
   label: string;
@@ -25,58 +10,13 @@ export interface NavItem {
   sectionId: string;
 }
 
-export const ROLE_TRACKS: RoleTrack[] = [
-  {
-    id: 'all',
-    label: 'All Tracks',
-    shortLabel: 'Overview',
-    focusLine:
-      'Continuous-time scientific ML, sub-millisecond C++23 kernels, full-stack systems, cloud lakehouses, and DevOps.',
-  },
-  {
-    id: 'research',
-    label: 'Research & SciML',
-    shortLabel: 'Research',
-    focusLine:
-      'Graph Neural ODEs, Optimal Transport Flow Matching, performative dynamics, Bayesian optimization, and physics-informed autonomy.',
-  },
-  {
-    id: 'ai-ml',
-    label: 'AI / ML Engineer',
-    shortLabel: 'AI / ML',
-    focusLine:
-      'PyTorch training pipelines, ONNX / C++23 low-latency inference, BERT semantic models, Gaussian processes, and MLOps.',
-  },
-  {
-    id: 'fullstack',
-    label: 'Full-Stack Engineer',
-    shortLabel: 'Full-Stack',
-    focusLine:
-      'TypeScript, React 18, FastAPI, Node.js, Express, MongoDB, WebSockets/SSE streaming UIs, and HTML5 Canvas engines.',
-  },
-  {
-    id: 'devops-cloud',
-    label: 'DevOps & Cloud',
-    shortLabel: 'DevOps / Cloud',
-    focusLine:
-      'Docker containers, GitHub Actions CI/CD, AWS (S3, Glue, EMR, Redshift, Lambda), Kafka, Redis, Prometheus, and Grafana.',
-  },
-  {
-    id: 'data',
-    label: 'Data Scientist / Analyst',
-    shortLabel: 'Data / Analytics',
-    focusLine:
-      'Databricks Medallion lakehouses, PySpark Star Schemas, SQL, XGBoost, SHAP attribution, Evidently drift checks, and GIS analytics.',
-  },
-];
-
 export const PROFILE = {
   name: 'Saket Dixit',
   statusPill: "B.TECH CSE '27@LPU",
   headline:
     'Engineering continuous-time AI, sub-millisecond C++23 inference kernels, and scalable data systems.',
   subheadline:
-    'From Graph Neural ODEs and multi-spectral autonomous perception to production full-stack applications, cloud lakehouses, and deterministic edge runtimes.',
+    'Bridging continuous-time neural dynamics and sub-millisecond C++23 kernels with full-stack web applications, containerized cloud infrastructure, and lakehouse data pipelines.',
   email: 'saketdixit06@gmail.com',
   orcid: '0009-0004-7496-2410',
   orcidUrl: 'https://orcid.org/0009-0004-7496-2410',

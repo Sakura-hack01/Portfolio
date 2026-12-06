@@ -13,7 +13,6 @@ import {
   Network,
   Zap,
 } from 'lucide-react';
-import { ROLE_TRACKS, type RoleTrackId } from '../data/profile';
 import {
   FILTER_CATEGORIES,
   PROJECTS,
@@ -25,8 +24,6 @@ import { ProjectCardBackdrop } from './ProjectCardBackdrop';
 import { TechIcon } from './TechIcon';
 
 interface ProjectsSectionProps {
-  activeRole: RoleTrackId;
-  onSelectRole: (role: RoleTrackId) => void;
   onSelectProject: (project: ProjectItem, initialTab?: 'architecture' | 'lab' | 'metrics') => void;
 }
 
@@ -52,23 +49,13 @@ function getDomainIcon(projectId: string) {
   }
 }
 
-export function ProjectsSection({
-  activeRole,
-  onSelectRole,
-  onSelectProject,
-}: ProjectsSectionProps) {
+export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All Work');
 
   const filteredProjects = useMemo(() => {
-    return PROJECTS.filter((project) => {
-      const matchesCategory =
-        activeCategory === 'All Work' || project.categories.includes(activeCategory);
-      const matchesRole = activeRole === 'all' || project.roles.includes(activeRole);
-      return matchesCategory && matchesRole;
-    });
-  }, [activeCategory, activeRole]);
-
-  const roleLabel = ROLE_TRACKS.find((r) => r.id === activeRole)?.label ?? 'All Tracks';
+    if (activeCategory === 'All Work') return PROJECTS;
+    return PROJECTS.filter((project) => project.categories.includes(activeCategory));
+  }, [activeCategory]);
 
   return (
     <section
@@ -85,7 +72,7 @@ export function ProjectsSection({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
-              02 // SYSTEMS &amp; APPLIED RESEARCH (LATEST TO EARLIEST)
+              SYSTEMS &amp; APPLIED RESEARCH
             </p>
             <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
               Flagship{' '}
@@ -94,20 +81,6 @@ export function ProjectsSection({
               </span>{' '}
               &amp; Case Studies
             </h2>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-[14px] text-[var(--text-muted)]">
-              <span>
-                Chronological build archive with live website previews behind every card.
-              </span>
-              {activeRole !== 'all' && (
-                <button
-                  type="button"
-                  onClick={() => onSelectRole('all')}
-                  className="font-mono-telemetry rounded-full border border-[var(--accent-cerulean)] bg-[rgba(56,189,248,0.1)] px-2.5 py-0.5 text-[10px] text-[var(--accent-cerulean)]"
-                >
-                  Filter: {roleLabel} ×
-                </button>
-              )}
-            </div>
           </div>
 
           <div

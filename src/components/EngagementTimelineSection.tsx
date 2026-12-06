@@ -28,7 +28,7 @@ export function EngagementTimelineSection() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
-              04 // GLOBAL ENGAGEMENT &amp; CREDENTIALS
+              GLOBAL ENGAGEMENT &amp; CREDENTIALS
             </p>
             <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
               Recognition,{' '}

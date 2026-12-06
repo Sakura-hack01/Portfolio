@@ -24,7 +24,7 @@ export function PreprintSpotlight({
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
-              01 // RESEARCH &amp; PREPRINTS
+              RESEARCH &amp; PREPRINTS
             </p>
             <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
               Featured{' '}

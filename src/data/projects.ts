@@ -1,10 +1,8 @@
-import type { RoleTrackId } from './profile';
-
 export type ProjectCategory =
   | 'All Work'
-  | 'Scientific ML & AI'
-  | 'Systems & Edge C++'
-  | 'Data Engineering & Full-Stack';
+  | 'AI & Scientific ML'
+  | 'Systems, Edge & DevOps'
+  | 'Full-Stack & Data';
 
 export type InteractiveMode =
   | 'connectome'
@@ -41,7 +39,6 @@ export interface ProjectItem {
   period: string;
   domain: string;
   categories: Exclude<ProjectCategory, 'All Work'>[];
-  roles: Exclude<RoleTrackId, 'all'>[];
   telemetryTag: string;
   description: string;
   stack: string[];
@@ -129,9 +126,9 @@ export const PREPRINT_AEGIS: PreprintData = {
 
 export const FILTER_CATEGORIES: ProjectCategory[] = [
   'All Work',
-  'Scientific ML & AI',
-  'Systems & Edge C++',
-  'Data Engineering & Full-Stack',
+  'AI & Scientific ML',
+  'Systems, Edge & DevOps',
+  'Full-Stack & Data',
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -141,8 +138,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Neural-Flow Connectome',
     period: 'Sep 2026 – Nov 2026',
     domain: 'Scientific ML & Computational Neuroscience',
-    categories: ['Scientific ML & AI', 'Systems & Edge C++'],
-    roles: ['research', 'ai-ml'],
+    categories: ['AI & Scientific ML', 'Systems, Edge & DevOps'],
     telemetryTag: '0.045 MS STEP • 74.9% MSE DROP',
     description:
       'I built custom RK4 and DOPRI5 neural ODE solvers in PyTorch over 68 brain regions to fix broken time-series recordings. With 40% missing samples, error drops from 0.235 down to 0.059. Compiled to a 45-microsecond C++23 runtime with an interactive canvas viewer.',
@@ -166,22 +162,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'connectome',
     architectureStages: [
       {
-        stage: '01 • Parcellation',
+        stage: 'Parcellation',
         component: '68-ROI Desikan-Killiany Graph',
         spec: 'Symmetric normalized Laplacian L_sym across DMN, SM, Visual & FPN',
       },
       {
-        stage: '02 • Continuous Dynamics',
+        stage: 'Continuous Dynamics',
         component: 'PyTorch RK4 / DOPRI5 + OT-CFM',
         spec: 'Adjoint gradients & Optimal Transport vector field with 95% CI',
       },
       {
-        stage: '03 • Graph Serialization',
+        stage: 'Graph Serialization',
         component: 'ONNX Runtime & Static Weight Layout',
         spec: 'Contiguous SIMD-aligned tensors eliminating dynamic heap allocs',
       },
       {
-        stage: '04 • Edge Kernel',
+        stage: 'Edge Kernel',
         component: 'C++23 Ring-Buffer Core + Canvas UI',
         spec: '45-µs mean inference step • 60-FPS interactive trajectory projection',
       },
@@ -203,8 +199,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'PragatiGati Lakehouse',
     period: 'Oct 2026 – Nov 2026',
     domain: 'Cloud Data Engineering & Geospatial Analytics',
-    categories: ['Data Engineering & Full-Stack'],
-    roles: ['data', 'fullstack', 'devops-cloud'],
+    categories: ['Full-Stack & Data'],
     telemetryTag: '780+ DISTRICTS • MEDALLION GOLD',
     description:
       'Civic data pipeline unifying messy JSON, CSV, and GeoJSON agency sheets across five Databricks schemas. Checks SHA-256 batch hashes and raises an audit flag when contractor payouts run 15% ahead of site progress. Serves 780+ districts on a live GIS map.',
@@ -228,22 +223,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'pragatigati',
     architectureStages: [
       {
-        stage: '01 • Bronze Ingestion',
+        stage: 'Bronze Ingestion',
         component: 'JSON, GeoJSON & CSV Agency Feeds',
         spec: 'Immutable landing zone with SHA-256 batch checksum lineage',
       },
       {
-        stage: '02 • Silver Conformance',
+        stage: 'Silver Conformance',
         component: 'PySpark Schema & Geo Normalization',
         spec: '5 schemas harmonized • CRS validation & deduplication',
       },
       {
-        stage: '03 • Gold Star Schema',
+        stage: 'Gold Star Schema',
         component: 'Risk & Front-Loading Fact Tables',
         spec: 'Flags >15% payout-to-progress variance & monsoon delay indices',
       },
       {
-        stage: '04 • Serving Layer',
+        stage: 'Serving Layer',
         component: 'FastAPI + 780+ District GIS Map',
         spec: 'PyTest contract suite • Sub-second district drill-down queries',
       },
@@ -264,8 +259,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Performative Dynamics',
     period: 'Aug 2026 – Oct 2026',
     domain: 'ML Theory & Causal Inference',
-    categories: ['Scientific ML & AI'],
-    roles: ['research', 'ai-ml', 'data'],
+    categories: ['AI & Scientific ML'],
     telemetryTag: '1,000-NODE SBM • CAUSAL LOOKAHEAD',
     description:
       'What happens when user preferences shift in response to the model itself? Tested on 1,000-node SBM graphs, standard L-BFGS retraining loops oscillate under strong habit formation. A cluster-randomized lookahead solver cuts network spillover bias.',
@@ -289,22 +283,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'performative',
     architectureStages: [
       {
-        stage: '01 • Graph Topology',
+        stage: 'Graph Topology',
         component: '1,000-Node SBM & Watts-Strogatz',
         spec: 'Intra/inter-community contagion & stateful preference habituation',
       },
       {
-        stage: '02 • Spectral Partition',
+        stage: 'Spectral Partition',
         component: 'Graph Laplacian Cluster Discovery',
         spec: 'Minimizes cross-cluster interference before treatment assignment',
       },
       {
-        stage: '03 • Zero-Order Estimator',
+        stage: 'Zero-Order Estimator',
         component: 'Cluster-Randomized Perturbation',
         spec: 'Unbiased lookahead gradient estimates under network spillover',
       },
       {
-        stage: '04 • Equilibrium Solver',
+        stage: 'Equilibrium Solver',
         component: 'Causal Lookahead vs. RRM / ERM',
         spec: 'Outperforms myopic RRM under strong habituation & duopoly shift',
       },
@@ -326,8 +320,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'AEGIS-0.5M Edge Kernel',
     period: 'Mar 2026 – Jun 2026',
     domain: 'Physics Simulation, Multi-Spectral Vision & Edge Systems',
-    categories: ['Systems & Edge C++', 'Scientific ML & AI'],
-    roles: ['research', 'ai-ml'],
+    categories: ['Systems, Edge & DevOps', 'AI & Scientific ML'],
     telemetryTag: '< 0.20 MS P99 • MACH 0.50',
     description:
       'Subsonic UAV physics and perception rig modeled for Mach 0.50 flight on a 220-N micro-turbine. Pairs wide and folded 220-mm optics with RGB-thermal Dempster-Shafer fusion inside a sub-200 microsecond C++23 kernel signed with HMAC-SHA256.',
@@ -351,22 +344,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'aegis',
     architectureStages: [
       {
-        stage: '01 • Aerodynamics',
+        stage: 'Aerodynamics',
         component: 'Prandtl-Glauert 1.80-m BWB Solver',
         spec: 'Mach 0.50 flight envelope • 220-N turbine • 16.5% reserve thrust',
       },
       {
-        stage: '02 • Optics & Gimbal',
+        stage: 'Optics & Gimbal',
         component: '16-mm Wide + 220-mm Maksutov',
         spec: '2-axis direct-drive stabilization @ 151.17°/s • 0.020 px smear cap',
       },
       {
-        stage: '03 • Multi-Spectral AI',
+        stage: 'Multi-Spectral AI',
         component: 'RGB + 8–14 µm LWIR Attention + D-S',
         spec: 'Explicit belief/plausibility masses & conflict K mitigation',
       },
       {
-        stage: '04 • Verified Edge',
+        stage: 'Verified Edge',
         component: 'C++23 Kernel + HMAC-SHA256',
         spec: '< 0.20 ms p99 anomaly fusion & signed alert packets',
       },
@@ -388,8 +381,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Materials Discovery OQMD',
     period: 'Dec 2025 – May 2026',
     domain: 'AI for Science & Bayesian Optimization',
-    categories: ['Scientific ML & AI'],
-    roles: ['research', 'ai-ml', 'data'],
+    categories: ['AI & Scientific ML', 'Full-Stack & Data'],
     telemetryTag: '460K+ CRYSTALS • BOTORCH EI',
     description:
       'Active-learning screener trained on 460k+ OQMD crystal entries to avoid running slow DFT calculations on unpromising alloys. Combines Optuna-tuned XGBoost, SHAP attribution, and BoTorch Expected Improvement with a 5-model PyTorch uncertainty ensemble.',
@@ -413,22 +405,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'materials',
     architectureStages: [
       {
-        stage: '01 • Corpus Curation',
+        stage: 'Corpus Curation',
         component: '460k+ CFID-OQMD Descriptors',
         spec: 'Structural, chemical & radial charge-density embeddings',
       },
       {
-        stage: '02 • Surrogate Ensemble',
+        stage: 'Surrogate Ensemble',
         component: 'Optuna XGBoost + UncertaintyNet 5×',
         spec: 'Heteroscedastic epistemic/aleatoric uncertainty + SHAP attribution',
       },
       {
-        stage: '03 • Acquisition Policy',
+        stage: 'Acquisition Policy',
         component: 'BoTorch / GPyTorch Expected Improvement',
         spec: 'Balances exploitation of low formation energy & unexplored lattices',
       },
       {
-        stage: '04 • Closed-Loop UI',
+        stage: 'Closed-Loop UI',
         component: 'Flask + Live GitHub Pages Portal',
         spec: 'Prioritizes candidate stoichiometries to slash DFT simulation cycles',
       },
@@ -449,8 +441,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Vigil AI',
     period: 'Feb 2026 – Apr 2026',
     domain: 'Real-Time Streaming & MLOps Observability',
-    categories: ['Systems & Edge C++', 'Data Engineering & Full-Stack'],
-    roles: ['ai-ml', 'devops-cloud', 'data'],
+    categories: ['Systems, Edge & DevOps', 'AI & Scientific ML', 'Full-Stack & Data'],
     telemetryTag: '200+ TPS KAFKA • CUSUM DRIFT',
     description:
       'Real-time fraud watcher processing 200+ transactions per second over compressed Kafka topics. Sliding-window jobs compute velocity ratios and CUSUM drift statistics into Redis while FastAPI and gRPC score risk. Monitored via Evidently, Prometheus, and Grafana.',
@@ -474,22 +465,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'vigil',
     architectureStages: [
       {
-        stage: '01 • Stream Ingest',
+        stage: 'Stream Ingest',
         component: 'Kafka (LZ4) Transaction Producer',
         spec: '200+ TPS multi-pattern event simulation with concept drift',
       },
       {
-        stage: '02 • Stateful Features',
+        stage: 'Stateful Features',
         component: 'Flink-Style Processor + Redis',
         spec: '1h/24h velocity, geo anomaly, Z-score & CUSUM drift checks',
       },
       {
-        stage: '03 • Ensemble Serving',
+        stage: 'Ensemble Serving',
         component: 'C++ / FastAPI + gRPC Inference',
         spec: 'Low-latency ensemble risk scoring across sliding feature windows',
       },
       {
-        stage: '04 • MLOps Telemetry',
+        stage: 'MLOps Telemetry',
         component: 'Evidently AI + Prometheus + Grafana',
         spec: 'Automated data/concept drift alerts inside Dockerized runtime',
       },
@@ -510,8 +501,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Opti-Cache',
     period: 'Feb 2026 – Apr 2026',
     domain: 'ML-Driven Systems & Predictive Caching',
-    categories: ['Systems & Edge C++', 'Scientific ML & AI', 'Data Engineering & Full-Stack'],
-    roles: ['devops-cloud', 'ai-ml', 'fullstack'],
+    categories: ['Systems, Edge & DevOps', 'AI & Scientific ML', 'Full-Stack & Data'],
     telemetryTag: '-40% CACHE MISSES • GP-BO PREFETCH',
     description:
       'Predictive cache middleware that warms Redis before a user request hits MongoDB. A Python BoTorch and GPyTorch Gaussian process watches session sequences and preloads the top three likely keys, cutting cache misses by up to 40%.',
@@ -535,22 +525,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'opticache',
     architectureStages: [
       {
-        stage: '01 • Session Telemetry',
+        stage: 'Session Telemetry',
         component: 'Node.js Predictive Middleware',
         spec: 'Streams real-time endpoint & record access sequences',
       },
       {
-        stage: '02 • GP Surrogate',
+        stage: 'GP Surrogate',
         component: 'BoTorch / GPyTorch Inference Engine',
         spec: 'Learns online transition likelihoods across user behavior patterns',
       },
       {
-        stage: '03 • Pre-Warming',
+        stage: 'Pre-Warming',
         component: 'Top-3 Proactive Redis Loader',
         spec: 'Hydrates high-probability MongoDB records prior to client reads',
       },
       {
-        stage: '04 • Hit Acceleration',
+        stage: 'Hit Acceleration',
         component: 'Sub-Millisecond Memory Serving',
         spec: 'Up to 40% reduction in cache misses & smoother tail latency',
       },
@@ -571,8 +561,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: 'Career Mind',
     period: 'Jan 2026 – Mar 2026',
     domain: 'Full-Stack NLP & Competency Intelligence',
-    categories: ['Data Engineering & Full-Stack'],
-    roles: ['fullstack', 'ai-ml', 'data'],
+    categories: ['Full-Stack & Data', 'AI & Scientific ML'],
     telemetryTag: 'BERT + GEMINI AI • MERN + FASTAPI',
     description:
       'MERN and FastAPI platform matching candidate resumes against job descriptions using BERT cosine similarity and a Random Forest track classifier. Handles JWT plus email OTP auth in Express and offers Gemini-backed roadmaps and skill-gap charts in React.',
@@ -596,22 +585,22 @@ export const PROJECTS: ProjectItem[] = [
     interactiveMode: 'careermind',
     architectureStages: [
       {
-        stage: '01 • Client Workspace',
+        stage: 'Client Workspace',
         component: 'React 18 Skill-Gap & Roadmap UI',
         spec: 'Interactive competency breakdown, resume & portfolio builder',
       },
       {
-        stage: '02 • Auth & State API',
+        stage: 'Auth & State API',
         component: 'Node.js / Express + MongoDB',
         spec: 'JWT + email OTP verification, profile & milestone persistence',
       },
       {
-        stage: '03 • Semantic Scorer',
+        stage: 'Semantic Scorer',
         component: 'FastAPI BERT + Random Forest',
         spec: 'Dense cosine JD alignment & multi-feature career-track classifier',
       },
       {
-        stage: '04 • Mentor Copilot',
+        stage: 'Mentor Copilot',
         component: 'Google Gemini AI Orchestrator',
         spec: '24/7 context-aware interview prep & custom learning trajectories',
       },

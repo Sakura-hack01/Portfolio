@@ -1,5 +1,3 @@
-import type { RoleTrackId } from './profile';
-
 export interface SkillBadge {
   name: string;
   detail: string;
@@ -11,7 +9,6 @@ export interface TechnicalPillar {
   title: string;
   subtitle: string;
   accent: 'cerulean' | 'emerald' | 'indigo' | 'cyan';
-  roles: Exclude<RoleTrackId, 'all'>[];
   items: SkillBadge[];
 }
 
@@ -38,11 +35,10 @@ export const LANGUAGE_STRIP: SkillBadge[] = [
 export const TECHNICAL_PILLARS: TechnicalPillar[] = [
   {
     id: 'scientific-ml',
-    code: '01 // RESEARCH, AI & ML ENGINEERING',
+    code: 'SCIENTIFIC ML & AI SYSTEMS',
     title: 'Scientific ML & AI Engineering',
     subtitle: 'Continuous-time neural dynamics, Bayesian discovery & NLP inference',
     accent: 'cerulean',
-    roles: ['research', 'ai-ml'],
     items: [
       { name: 'PyTorch', detail: 'Custom adjoint ODE solvers & ensembles' },
       { name: 'Graph Neural ODEs', detail: 'RK4 & adaptive DOPRI5 integration' },
@@ -58,11 +54,10 @@ export const TECHNICAL_PILLARS: TechnicalPillar[] = [
   },
   {
     id: 'systems-devops',
-    code: '02 // SYSTEMS, DEVOPS & CLOUD INFRASTRUCTURE',
+    code: 'SYSTEMS, DEVOPS & CLOUD',
     title: 'Systems, DevOps & Cloud',
     subtitle: 'Deterministic C++23 kernels, containerized CI/CD & AWS orchestration',
     accent: 'emerald',
-    roles: ['devops-cloud', 'ai-ml', 'research'],
     items: [
       { name: 'C++23', detail: 'Zero-allocation ring-buffer runtimes' },
       { name: 'ONNX', detail: 'Cross-runtime model serialization' },
@@ -78,11 +73,10 @@ export const TECHNICAL_PILLARS: TechnicalPillar[] = [
   },
   {
     id: 'data-analytics',
-    code: '03 // DATA SCIENCE, LAKEHOUSE & ANALYTICS',
+    code: 'DATA SCIENCE & LAKEHOUSE',
     title: 'Data Science & Lakehouse Engineering',
     subtitle: 'Medallion schemas, real-time Kafka streams & predictive caching',
     accent: 'indigo',
-    roles: ['data', 'devops-cloud'],
     items: [
       { name: 'Databricks', detail: 'Bronze / Silver / Gold lakehouse pipelines' },
       { name: 'PySpark', detail: 'Distributed multi-schema ETL jobs' },
@@ -98,11 +92,10 @@ export const TECHNICAL_PILLARS: TechnicalPillar[] = [
   },
   {
     id: 'fullstack-vision',
-    code: '04 // FULL-STACK, APIs & SIMULATION',
+    code: 'FULL-STACK, APIs & SIMULATION',
     title: 'Full-Stack, APIs & Simulation',
     subtitle: 'Production web apps, WebSockets/SSE, digital twins & aerodynamics',
     accent: 'cyan',
-    roles: ['fullstack', 'ai-ml', 'research'],
     items: [
       { name: 'React', detail: 'Interactive dashboards & state architecture' },
       { name: 'FastAPI', detail: 'Async Python ML & WebSocket / SSE APIs' },

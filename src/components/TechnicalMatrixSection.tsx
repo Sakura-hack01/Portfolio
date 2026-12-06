@@ -1,5 +1,4 @@
 import { BrainCircuit, Code2, Cpu, Database, Layers } from 'lucide-react';
-import type { RoleTrackId } from '../data/profile';
 import {
   LANGUAGE_STRIP,
   TECHNICAL_PILLARS,
@@ -7,10 +6,6 @@ import {
 } from '../data/skillsAndTimeline';
 import { AmbientCard } from './AmbientCard';
 import { TechIcon } from './TechIcon';
-
-interface TechnicalMatrixSectionProps {
-  activeRole: RoleTrackId;
-}
 
 const ACCENT_MAP: Record<TechnicalPillar['accent'], string> = {
   cerulean: 'var(--accent-cerulean)',
@@ -33,7 +28,7 @@ function getPillarIcon(id: string, color: string) {
   }
 }
 
-export function TechnicalMatrixSection({ activeRole }: TechnicalMatrixSectionProps) {
+export function TechnicalMatrixSection() {
   return (
     <section
       id="architecture"
@@ -46,23 +41,17 @@ export function TechnicalMatrixSection({ activeRole }: TechnicalMatrixSectionPro
       />
 
       <div className="relative z-10 mx-auto max-w-[1100px] px-4 sm:px-6">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
-              03 // ARCHITECTURE &amp; CAPABILITY MATRIX
-            </p>
-            <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
-              Languages &amp;{' '}
-              <span className="font-editorial italic text-[var(--accent-cerulean)]">
-                Technical
-              </span>{' '}
-              Stack
-            </h2>
-          </div>
-          <p className="max-w-md text-[14px] leading-relaxed text-[var(--text-muted)]">
-            Icon-indexed engineering matrix across Research, AI/ML Engineering, Full-Stack,
-            DevOps &amp; Cloud, and Data Science / Analytics.
+        <div className="mb-10">
+          <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
+            ARCHITECTURE &amp; CAPABILITY MATRIX
           </p>
+          <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
+            Languages &amp;{' '}
+            <span className="font-editorial italic text-[var(--accent-cerulean)]">
+              Technical
+            </span>{' '}
+            Stack
+          </h2>
         </div>
 
         <AmbientCard className="mb-6 p-5 sm:p-6">
@@ -93,15 +82,8 @@ export function TechnicalMatrixSection({ activeRole }: TechnicalMatrixSectionPro
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {TECHNICAL_PILLARS.map((pillar, idx) => {
             const accent = ACCENT_MAP[pillar.accent];
-            const isHighlighted = activeRole === 'all' || pillar.roles.includes(activeRole);
             return (
-              <AmbientCard
-                key={pillar.id}
-                delay={idx * 0.05}
-                className={`p-6 sm:p-7 transition-opacity duration-300 ${
-                  isHighlighted ? 'opacity-100' : 'opacity-45'
-                }`}
-              >
+              <AmbientCard key={pillar.id} delay={idx * 0.05} className="p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-5">
                   <div>
                     <p className="font-mono-telemetry text-[10px]" style={{ color: accent }}>
