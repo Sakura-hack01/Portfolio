@@ -1,6 +1,16 @@
-import { BrainCircuit, Cpu, Database, Layers } from 'lucide-react';
-import { TECHNICAL_PILLARS, type TechnicalPillar } from '../data/skillsAndTimeline';
+import { BrainCircuit, Code2, Cpu, Database, Layers } from 'lucide-react';
+import type { RoleTrackId } from '../data/profile';
+import {
+  LANGUAGE_STRIP,
+  TECHNICAL_PILLARS,
+  type TechnicalPillar,
+} from '../data/skillsAndTimeline';
 import { AmbientCard } from './AmbientCard';
+import { TechIcon } from './TechIcon';
+
+interface TechnicalMatrixSectionProps {
+  activeRole: RoleTrackId;
+}
 
 const ACCENT_MAP: Record<TechnicalPillar['accent'], string> = {
   cerulean: 'var(--accent-cerulean)',
@@ -13,9 +23,9 @@ function getPillarIcon(id: string, color: string) {
   switch (id) {
     case 'scientific-ml':
       return <BrainCircuit className="h-4 w-4 shrink-0" style={{ color }} />;
-    case 'systems-edge':
+    case 'systems-devops':
       return <Cpu className="h-4 w-4 shrink-0" style={{ color }} />;
-    case 'data-cloud':
+    case 'data-analytics':
       return <Database className="h-4 w-4 shrink-0" style={{ color }} />;
     case 'fullstack-vision':
     default:
@@ -23,7 +33,7 @@ function getPillarIcon(id: string, color: string) {
   }
 }
 
-export function TechnicalMatrixSection() {
+export function TechnicalMatrixSection({ activeRole }: TechnicalMatrixSectionProps) {
   return (
     <section
       id="architecture"
@@ -36,13 +46,13 @@ export function TechnicalMatrixSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1100px] px-4 sm:px-6">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
               03 // ARCHITECTURE &amp; CAPABILITY MATRIX
             </p>
             <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
-              Four-Pillar{' '}
+              Languages &amp;{' '}
               <span className="font-editorial italic text-[var(--accent-cerulean)]">
                 Technical
               </span>{' '}
@@ -50,16 +60,48 @@ export function TechnicalMatrixSection() {
             </h2>
           </div>
           <p className="max-w-md text-[14px] leading-relaxed text-[var(--text-muted)]">
-            Spanning continuous-time mathematical modeling, zero-allocation C++23 kernels,
-            cloud medallion lakehouses, and multi-spectral simulation.
+            Icon-indexed engineering matrix across Research, AI/ML Engineering, Full-Stack,
+            DevOps &amp; Cloud, and Data Science / Analytics.
           </p>
         </div>
+
+        <AmbientCard className="mb-6 p-5 sm:p-6">
+          <div className="mb-4 flex items-center gap-2">
+            <Code2 className="h-4 w-4 text-[var(--accent-cerulean)]" />
+            <span className="font-mono-telemetry text-[10px] text-[var(--text-muted)]">
+              CORE PROGRAMMING LANGUAGES
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+            {LANGUAGE_STRIP.map((lang) => (
+              <div
+                key={lang.name}
+                className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3 py-2.5 transition-colors hover:border-[var(--border-strong)]"
+              >
+                <TechIcon name={lang.name} className="h-5 w-5 shrink-0" />
+                <div className="min-w-0">
+                  <p className="font-mono-code truncate text-xs font-medium text-[var(--text-heading)]">
+                    {lang.name}
+                  </p>
+                  <p className="truncate text-[10px] text-[var(--text-muted)]">{lang.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </AmbientCard>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {TECHNICAL_PILLARS.map((pillar, idx) => {
             const accent = ACCENT_MAP[pillar.accent];
+            const isHighlighted = activeRole === 'all' || pillar.roles.includes(activeRole);
             return (
-              <AmbientCard key={pillar.id} delay={idx * 0.05} className="p-6 sm:p-7">
+              <AmbientCard
+                key={pillar.id}
+                delay={idx * 0.05}
+                className={`p-6 sm:p-7 transition-opacity duration-300 ${
+                  isHighlighted ? 'opacity-100' : 'opacity-45'
+                }`}
+              >
                 <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-5">
                   <div>
                     <p className="font-mono-telemetry text-[10px]" style={{ color: accent }}>
@@ -77,18 +119,23 @@ export function TechnicalMatrixSection() {
                   </div>
                 </div>
 
-                <div className="mt-4 divide-y divide-[var(--border-hairline)]">
+                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {pillar.items.map((item) => (
                     <div
                       key={item.name}
-                      className="flex flex-col justify-between gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4"
+                      className="flex items-start gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3 py-2.5 transition-colors hover:border-[var(--border-strong)]"
                     >
-                      <span className="font-mono-code shrink-0 text-xs font-medium text-[var(--text-heading)]">
-                        {item.name}
-                      </span>
-                      <span className="text-xs text-[var(--text-muted)] sm:text-right">
-                        {item.detail}
-                      </span>
+                      <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                        <TechIcon name={item.name} className="h-3.5 w-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono-code truncate text-xs font-medium text-[var(--text-heading)]">
+                          {item.name}
+                        </p>
+                        <p className="mt-0.5 line-clamp-1 text-[11px] text-[var(--text-muted)]">
+                          {item.detail}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>

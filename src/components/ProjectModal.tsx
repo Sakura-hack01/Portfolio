@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { ProjectItem } from '../data/projects';
 import { ProjectInteractiveLabs } from './ProjectInteractiveLabs';
+import { TechIcon } from './TechIcon';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -214,9 +215,10 @@ export function ProjectModal({
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono-telemetry rounded-md border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-2.5 py-1 text-[10px] text-[var(--text-heading)]"
+                        className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-2.5 py-1 text-[10px] text-[var(--text-heading)]"
                       >
-                        {tech}
+                        <TechIcon name={tech} className="h-3 w-3 shrink-0" />
+                        <span>{tech}</span>
                       </span>
                     ))}
                   </div>

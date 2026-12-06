@@ -13,6 +13,7 @@ import {
   Network,
   Zap,
 } from 'lucide-react';
+import { ROLE_TRACKS, type RoleTrackId } from '../data/profile';
 import {
   FILTER_CATEGORIES,
   PROJECTS,
@@ -21,8 +22,11 @@ import {
 } from '../data/projects';
 import { AmbientCard } from './AmbientCard';
 import { ProjectCardBackdrop } from './ProjectCardBackdrop';
+import { TechIcon } from './TechIcon';
 
 interface ProjectsSectionProps {
+  activeRole: RoleTrackId;
+  onSelectRole: (role: RoleTrackId) => void;
   onSelectProject: (project: ProjectItem, initialTab?: 'architecture' | 'lab' | 'metrics') => void;
 }
 
@@ -48,13 +52,23 @@ function getDomainIcon(projectId: string) {
   }
 }
 
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection({
+  activeRole,
+  onSelectRole,
+  onSelectProject,
+}: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All Work');
 
   const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All Work') return PROJECTS;
-    return PROJECTS.filter((p) => p.categories.includes(activeCategory));
-  }, [activeCategory]);
+    return PROJECTS.filter((project) => {
+      const matchesCategory =
+        activeCategory === 'All Work' || project.categories.includes(activeCategory);
+      const matchesRole = activeRole === 'all' || project.roles.includes(activeRole);
+      return matchesCategory && matchesRole;
+    });
+  }, [activeCategory, activeRole]);
+
+  const roleLabel = ROLE_TRACKS.find((r) => r.id === activeRole)?.label ?? 'All Tracks';
 
   return (
     <section
@@ -71,7 +85,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono-telemetry text-[11px] text-[var(--accent-cerulean)]">
-              02 // SYSTEMS &amp; APPLIED RESEARCH
+              02 // SYSTEMS &amp; APPLIED RESEARCH (LATEST TO EARLIEST)
             </p>
             <h2 className="font-display mt-2 text-3xl font-normal tracking-[-0.03em] text-[var(--text-heading)] sm:text-4xl">
               Flagship{' '}
@@ -80,10 +94,20 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               </span>{' '}
               &amp; Case Studies
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] text-[var(--text-muted)]">
-              Each system stands as an independent engineering module—launch live deployments,
-              inspect architectures, or open domain simulators directly.
-            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-[14px] text-[var(--text-muted)]">
+              <span>
+                Chronological build archive with live website previews behind every card.
+              </span>
+              {activeRole !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => onSelectRole('all')}
+                  className="font-mono-telemetry rounded-full border border-[var(--accent-cerulean)] bg-[rgba(56,189,248,0.1)] px-2.5 py-0.5 text-[10px] text-[var(--accent-cerulean)]"
+                >
+                  Filter: {roleLabel} ×
+                </button>
+              )}
+            </div>
           </div>
 
           <div
@@ -125,9 +149,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             <AmbientCard
               key={project.id}
               delay={index * 0.04}
-              className="flex flex-col lg:col-span-6"
+              className="flex min-h-[370px] flex-col lg:col-span-6"
             >
-              <ProjectCardBackdrop projectId={project.id} />
+              <ProjectCardBackdrop projectId={project.id} title={project.shortTitle} />
 
               <div className="relative z-10 flex h-full flex-col p-6 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -154,7 +178,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </button>
                 </h3>
 
-                <p className="mt-3.5 text-[14px] leading-[1.72] text-[var(--text-body)]">
+                <p className="mt-3 text-[14px] leading-[1.7] text-[var(--text-body)]">
                   {project.description}
                 </p>
 
@@ -162,9 +186,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono-telemetry rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-2.5 py-0.5 text-[10px] text-[var(--text-muted)] backdrop-blur-sm"
+                      className="font-mono-telemetry inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-2.5 py-1 text-[10px] text-[var(--text-heading)] backdrop-blur-md"
                     >
-                      {tech}
+                      <TechIcon name={tech} className="h-3 w-3 shrink-0" />
+                      <span>{tech}</span>
                     </span>
                   ))}
                 </div>
@@ -195,7 +220,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                             href={action.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-pill)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-heading)] transition-colors hover:border-[var(--border-strong)]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-chip)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-heading)] backdrop-blur-md transition-colors hover:border-[var(--border-strong)]"
                           >
                             <Github className="h-3.5 w-3.5" />
                             <span>{action.label}</span>

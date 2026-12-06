@@ -4,16 +4,19 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Atom,
+  Briefcase,
   Gauge,
   GraduationCap,
   ShieldCheck,
   TrendingDown,
 } from 'lucide-react';
-import { HERO_TELEMETRY, PROFILE } from '../data/profile';
+import { HERO_TELEMETRY, PROFILE, ROLE_TRACKS, type RoleTrackId } from '../data/profile';
 import { ConnectomeCanvas } from './ConnectomeCanvas';
 
 interface HeroSectionProps {
   theme: 'dark' | 'light';
+  activeRole: RoleTrackId;
+  onSelectRole: (role: RoleTrackId) => void;
   onOpenPreprint: () => void;
 }
 
@@ -33,7 +36,14 @@ function getStatIcon(index: number) {
   }
 }
 
-export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
+export function HeroSection({
+  theme,
+  activeRole,
+  onSelectRole,
+  onOpenPreprint,
+}: HeroSectionProps) {
+  const currentTrack = ROLE_TRACKS.find((t) => t.id === activeRole) ?? ROLE_TRACKS[0];
+
   return (
     <section
       id="top"
@@ -83,7 +93,7 @@ export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
           </span>
         </motion.div>
 
-        <div className="mt-8 max-w-[820px]">
+        <div className="mt-8 max-w-[850px]">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -119,10 +129,42 @@ export function HeroSection({ theme, onOpenPreprint }: HeroSectionProps) {
         </div>
 
         <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.24, ease: EASE_CINEMATIC }}
+          className="mt-7 max-w-3xl"
+        >
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-mono-telemetry mr-1 inline-flex items-center gap-1.5 text-[10px] text-[var(--text-muted)]">
+              <Briefcase className="h-3 w-3 text-[var(--accent-cerulean)]" />
+              ROLE LENS:
+            </span>
+            {ROLE_TRACKS.map((track) => {
+              const selected = activeRole === track.id;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => onSelectRole(track.id)}
+                  className={`font-mono-telemetry rounded-full border px-3 py-1 text-[10px] transition-all ${
+                    selected
+                      ? 'border-[var(--accent-cerulean)] bg-[rgba(56,189,248,0.14)] text-[var(--text-heading)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-pill)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-heading)]'
+                  }`}
+                >
+                  {track.label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2.5 text-xs text-[var(--text-muted)]">{currentTrack.focusLine}</p>
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.28, ease: EASE_CINEMATIC }}
-          className="mt-9 flex flex-wrap items-center gap-3.5"
+          className="mt-7 flex flex-wrap items-center gap-3.5"
         >
           <a
             href="#projects"

@@ -10,6 +10,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechnicalMatrixSection } from './components/TechnicalMatrixSection';
 import { PROJECTS, type ProjectItem } from './data/projects';
+import { ROLE_TRACKS, type RoleTrackId } from './data/profile';
 
 function getInitialTheme(): 'dark' | 'light' {
   if (typeof window === 'undefined') return 'dark';
@@ -17,8 +18,16 @@ function getInitialTheme(): 'dark' | 'light' {
   return stored === 'light' || stored === 'dark' ? stored : 'dark';
 }
 
+function getInitialRole(): RoleTrackId {
+  if (typeof window === 'undefined') return 'all';
+  const params = new URLSearchParams(window.location.search);
+  const raw = (params.get('role') || params.get('track') || 'all') as RoleTrackId;
+  return ROLE_TRACKS.some((r) => r.id === raw) ? raw : 'all';
+}
+
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
+  const [activeRole, setActiveRole] = useState<RoleTrackId>(getInitialRole);
   const [activeSection, setActiveSection] = useState<string>('research');
   const [selectedProjectState, setSelectedProjectState] = useState<{
     project: ProjectItem;
@@ -87,17 +96,24 @@ export function App() {
       <Navbar theme={theme} onToggleTheme={toggleTheme} activeSection={activeSection} />
 
       <main>
-        <HeroSection theme={theme} onOpenPreprint={() => setPreprintOpen(true)} />
+        <HeroSection
+          theme={theme}
+          activeRole={activeRole}
+          onSelectRole={setActiveRole}
+          onOpenPreprint={() => setPreprintOpen(true)}
+        />
         <PreprintSpotlight
           onReadPreprint={() => setPreprintOpen(true)}
           onOpenDigitalTwin={openAegisTwin}
         />
         <ProjectsSection
+          activeRole={activeRole}
+          onSelectRole={setActiveRole}
           onSelectProject={(project, initialTab = 'architecture') =>
             setSelectedProjectState({ project, tab: initialTab })
           }
         />
-        <TechnicalMatrixSection />
+        <TechnicalMatrixSection activeRole={activeRole} />
         <EngagementTimelineSection />
       </main>
 
